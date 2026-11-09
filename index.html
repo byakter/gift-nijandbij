@@ -200,9 +200,16 @@
        section behind them. Colours follow each photo's tone. */
     .services-grid .service-card:nth-child(1) { background: var(--color-bloody-mary); } /* Gift Bank */
     .services-grid .service-card:nth-child(2) { background: var(--color-aperol); }      /* Bar Services */
-    .services-grid .service-card:nth-child(3) { background: var(--color-mojito); }     /* Workshops */
     .services .service-card--band { background: var(--color-margarita); }              /* Kits band */
     .footer { background: var(--color-margarita); }
+
+    /* Mojito card: the olive is darker than the other cocktail colours, so every text in the
+       card (label, title, description, link and its arrow) uses the card heading green */
+    .service-card--mojito { background: var(--color-mojito); }
+    .service-card--mojito .service-card-body .service-card-tag,
+    .service-card--mojito .service-card-body h3,
+    .service-card--mojito .service-card-body p,
+    .service-card--mojito .service-card-link { color: var(--color-card-heading); }
 
     .service-card:not(.service-card-disabled):hover {
       transform: translateY(-6px);
@@ -515,7 +522,7 @@
           </a>
 
           <!-- Workshops -->
-          <a href="/workshops" class="service-card fade-up fade-up-d2">
+          <a href="/workshops" class="service-card service-card--mojito fade-up fade-up-d2">
             <div class="service-card-img">
               <img src="assets/workshop-team-stirring.jpg" alt="Participants mixing their own cocktails at a NIJ &amp; BIJ workshop" loading="lazy">
             </div>

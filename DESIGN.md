@@ -35,6 +35,7 @@ Color rules:
 - Alternate section backgrounds between cream and a cocktail color to create rhythm.
 - One cocktail color per section or card. Do not mix two cocktail colors in the same element.
 - Text inside cards never uses black; it uses the card text greens above.
+- On --color-mojito backgrounds, all text uses --color-card-heading for contrast.
 
 ## Photography
 - Real photos are the main visual element. Natural light, vivid but not over-saturated colors, fresh ingredients and flowers.
