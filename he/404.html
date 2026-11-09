@@ -68,14 +68,14 @@
     .hero-home h1 {
       font-size: clamp(2.4rem, 5.5vw, 4.2rem);
       font-weight: 800;
-      color: var(--text);
+      color: var(--color-text);
       line-height: 1.1;
       margin-bottom: 24px;
     }
 
     .hero-home-sub {
       font-size: clamp(1rem, 1.8vw, 1.2rem);
-      color: var(--text-muted);
+      color: var(--color-text);
       line-height: 1.7;
       margin-bottom: 48px;
       max-width: 600px;
@@ -127,7 +127,7 @@
 
     .nf-glass {
       fill: none;
-      stroke: var(--green);
+      stroke: var(--color-card-link);
       stroke-width: 3;
       stroke-linejoin: round;
       stroke-linecap: round;
@@ -165,10 +165,10 @@
     }
 
     .nf-home a {
-      color: var(--green);
+      color: var(--color-card-link);
       font-weight: 600;
       text-decoration: underline;
-      text-decoration-color: rgba(45,92,63,0.35);
+      text-decoration-color: color-mix(in srgb, var(--color-card-link) 35%, transparent);
       text-underline-offset: 4px;
       transition: text-decoration-color 0.2s;
     }

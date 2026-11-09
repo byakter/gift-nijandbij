@@ -88,8 +88,8 @@
         font-weight: 600;
         letter-spacing: 0.5px;
         text-transform: uppercase;
-        color: var(--green-mid);
-        background: rgba(74, 128, 96, 0.1);
+        color: var(--color-accent);
+        background: color-mix(in srgb, var(--color-accent) 10%, transparent);
         padding: 5px 14px;
         border-radius: 100px;
         margin-bottom: 16px;
@@ -98,13 +98,13 @@
       .section-title {
         font-size: clamp(1.75rem, 3.2vw, 2.6rem);
         font-weight: 700;
-        color: var(--text);
+        color: var(--color-text);
         line-height: 1.18;
       }
 
       .section-sub {
         font-size: clamp(0.92rem, 1.4vw, 1.05rem);
-        color: var(--text-muted);
+        color: var(--color-text);
         line-height: 1.72;
         max-width: 520px;
         font-weight: 400;
@@ -199,20 +199,20 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        background: rgba(45, 92, 63, 0.08);
-        border: 1px solid rgba(45, 92, 63, 0.14);
+        background: color-mix(in srgb, var(--color-card-link) 8%, transparent);
+        border: 1px solid color-mix(in srgb, var(--color-card-link) 14%, transparent);
         padding: 7px 16px;
         border-radius: 100px;
         font-size: 0.78rem;
         font-weight: 600;
-        color: var(--green);
+        color: var(--color-card-link);
         margin-bottom: 28px;
       }
 
       .hero-badge-dot {
         width: 6px;
         height: 6px;
-        background: var(--green-mid);
+        background: var(--color-accent);
         border-radius: 50%;
         animation: pulse 2s ease-in-out infinite;
       }
@@ -232,19 +232,19 @@
       .hero h1 {
         font-size: clamp(2.4rem, 5vw, 4rem);
         font-weight: 800;
-        color: var(--text);
+        color: var(--color-text);
         line-height: 1.1;
         margin-bottom: 24px;
         max-width: 580px;
       }
 
       .hero h1 .accent {
-        color: var(--green);
+        color: var(--color-card-link);
       }
 
       .hero-sub {
         font-size: clamp(1rem, 1.7vw, 1.18rem);
-        color: var(--text-muted);
+        color: var(--color-text);
         max-width: 540px;
         margin-bottom: 44px;
         line-height: 1.7;
@@ -282,7 +282,7 @@
       }
 
       .included-card {
-        background: var(--warm-white);
+        background: var(--color-bg);
         border-radius: 14px;
         padding: 28px 24px;
         border: 1px solid rgba(213, 205, 190, 0.7);
@@ -301,7 +301,7 @@
       .included-icon {
         width: 46px;
         height: 46px;
-        background: rgba(45, 92, 63, 0.08);
+        background: color-mix(in srgb, var(--color-card-link) 8%, transparent);
         border-radius: 12px;
         display: flex;
         align-items: center;
@@ -312,20 +312,20 @@
       .included-icon svg {
         width: 22px;
         height: 22px;
-        stroke: var(--green);
+        stroke: var(--color-card-link);
         fill: none;
       }
 
       .included-text h4 {
         font-size: 0.97rem;
         font-weight: 700;
-        color: var(--text);
+        color: var(--color-card-heading);
         margin-bottom: 5px;
       }
 
       .included-text p {
         font-size: 0.85rem;
-        color: var(--text-muted);
+        color: var(--color-card-text);
         line-height: 1.65;
       }
 
@@ -363,7 +363,7 @@
 
       .event-types-sub {
         font-size: clamp(0.92rem, 1.4vw, 1.05rem);
-        color: var(--text-muted);
+        color: var(--color-text);
         line-height: 1.72;
         font-weight: 400;
       }
@@ -377,9 +377,9 @@
       .event-pill {
         font-size: 0.9rem;
         font-weight: 500;
-        color: var(--green);
-        background: rgba(45, 92, 63, 0.07);
-        border: 1px solid rgba(45, 92, 63, 0.12);
+        color: var(--color-card-link);
+        background: color-mix(in srgb, var(--color-card-link) 7%, transparent);
+        border: 1px solid color-mix(in srgb, var(--color-card-link) 12%, transparent);
         padding: 10px 22px;
         border-radius: 100px;
         transition:
@@ -387,7 +387,7 @@
           color 0.2s;
       }
       .event-pill:hover {
-        background: rgba(45, 92, 63, 0.13);
+        background: color-mix(in srgb, var(--color-card-link) 13%, transparent);
       }
 
       /* ================================================================
@@ -429,7 +429,7 @@
       .bar-step-num {
         font-size: 2rem;
         font-weight: 800;
-        color: rgba(45, 92, 63, 0.15);
+        color: color-mix(in srgb, var(--color-card-link) 15%, transparent);
         line-height: 1;
         flex-shrink: 0;
         width: 48px;
@@ -440,13 +440,13 @@
       .bar-step-text h4 {
         font-size: 1rem;
         font-weight: 700;
-        color: var(--text);
+        color: var(--color-text);
         margin-bottom: 5px;
       }
 
       .bar-step-text p {
         font-size: 0.88rem;
-        color: var(--text-muted);
+        color: var(--color-text);
         line-height: 1.68;
       }
 
@@ -472,13 +472,13 @@
         align-items: center;
         justify-content: center;
         gap: 14px;
-        color: var(--text-muted);
+        color: var(--color-text);
       }
 
       .bar-how-img-placeholder svg {
         width: 48px;
         height: 48px;
-        stroke: var(--green-mid);
+        stroke: var(--color-accent);
         fill: none;
         opacity: 0.4;
       }
@@ -539,7 +539,7 @@
       .gallery-placeholder svg {
         width: 36px;
         height: 36px;
-        stroke: var(--text-muted);
+        stroke: var(--color-card-text);
         fill: none;
         opacity: 0.3;
       }
@@ -581,7 +581,7 @@
       }
 
       .testimonial-card {
-        background: var(--warm-white);
+        background: var(--color-bg);
         border-radius: var(--radius);
         padding: 32px 28px;
         border: 1px solid rgba(213, 205, 190, 0.6);
@@ -593,7 +593,7 @@
 
       .testimonial-quote {
         font-size: 1.5rem;
-        color: var(--green-mid);
+        color: var(--color-accent);
         line-height: 1;
         font-family: Georgia, serif;
         opacity: 0.5;
@@ -601,7 +601,7 @@
 
       .testimonial-text {
         font-size: 0.97rem;
-        color: var(--text);
+        color: var(--color-card-heading);
         line-height: 1.7;
         font-style: italic;
         flex: 1;
@@ -615,12 +615,12 @@
       .testimonial-name {
         font-size: 0.88rem;
         font-weight: 700;
-        color: var(--text);
+        color: var(--color-card-heading);
       }
 
       .testimonial-event-type {
         font-size: 0.78rem;
-        color: var(--text-muted);
+        color: var(--color-card-text);
         margin-top: 2px;
       }
 
@@ -651,7 +651,7 @@
         padding: 22px 0;
         font-size: 1rem;
         font-weight: 600;
-        color: var(--text);
+        color: var(--color-text);
         cursor: pointer;
         display: flex;
         justify-content: space-between;
@@ -669,7 +669,7 @@
       .faq-chevron {
         width: 20px;
         height: 20px;
-        stroke: var(--green-mid);
+        stroke: var(--color-accent);
         fill: none;
         flex-shrink: 0;
         transition: transform 0.25s var(--ease);
@@ -682,7 +682,7 @@
       .faq-answer {
         padding: 0 0 22px;
         font-size: 0.93rem;
-        color: var(--text-muted);
+        color: var(--color-text);
         line-height: 1.72;
         max-width: 680px;
       }
@@ -715,7 +715,7 @@
       }
 
       .contact-card {
-        background: var(--warm-white);
+        background: var(--color-bg);
         border-radius: 20px;
         padding: clamp(28px, 4vw, 48px);
         border: 1.5px solid var(--border);
@@ -746,7 +746,7 @@
         font-weight: 600;
         letter-spacing: 0.1em;
         text-transform: uppercase;
-        color: var(--text-muted);
+        color: var(--color-card-text);
       }
 
       .form-group input,
@@ -754,7 +754,7 @@
       .form-group textarea {
         background: var(--cream);
         border: 1.5px solid var(--border);
-        color: var(--text);
+        color: var(--color-card-heading);
         font-family: var(--font);
         font-size: 0.92rem;
         font-weight: 400;
@@ -776,7 +776,7 @@
 
       .form-group input::placeholder,
       .form-group textarea::placeholder {
-        color: rgba(90, 122, 101, 0.4);
+        color: color-mix(in srgb, var(--color-card-text) 40%, transparent);
       }
 
       .form-group select {
@@ -790,7 +790,7 @@
       .form-group input:focus,
       .form-group select:focus,
       .form-group textarea:focus {
-        border-color: var(--green-mid);
+        border-color: var(--color-accent);
         box-shadow: 0 0 0 3px rgba(74, 128, 96, 0.1);
       }
 
@@ -818,7 +818,7 @@
       .form-success-icon {
         width: 52px;
         height: 52px;
-        background: rgba(45, 92, 63, 0.1);
+        background: color-mix(in srgb, var(--color-card-link) 10%, transparent);
         border-radius: 50%;
         display: flex;
         align-items: center;
@@ -828,18 +828,18 @@
       .form-success-icon svg {
         width: 26px;
         height: 26px;
-        stroke: var(--green);
+        stroke: var(--color-card-link);
         fill: none;
       }
       .form-success h3 {
         font-size: 1.15rem;
         font-weight: 700;
-        color: var(--text);
+        color: var(--color-card-heading);
         margin-bottom: 10px;
       }
       .form-success p {
         font-size: 0.93rem;
-        color: var(--text-muted);
+        color: var(--color-card-text);
         line-height: 1.65;
       }
 

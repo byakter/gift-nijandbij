@@ -29,20 +29,20 @@
   /* ── CSS ──────────────────────────────────────────────────────── */
   var s = document.createElement('style');
   s.textContent = [
-    '#age-gate-overlay{position:fixed;inset:0;z-index:99999;background:#FAF7F2;display:flex;align-items:center;justify-content:center;padding:24px;font-family:\'Inter\',system-ui,sans-serif}',
-    '.age-gate-wrap{background:#FAF7F2;border-radius:20px;padding:56px 48px 48px;max-width:440px;width:100%;text-align:center}',
+    '#age-gate-overlay{position:fixed;inset:0;z-index:99999;background:var(--color-bg);display:flex;align-items:center;justify-content:center;padding:24px;font-family:\'Inter\',system-ui,sans-serif}',
+    '.age-gate-wrap{background:var(--color-bg);border-radius:20px;padding:56px 48px 48px;max-width:440px;width:100%;text-align:center}',
     '@media(max-width:480px){.age-gate-wrap{padding:40px 28px 36px}}',
-    '.age-gate-logo{width:140px;aspect-ratio:120.16/109.74;margin:0 auto 28px;background:#2D5C3F;-webkit-mask:url(/assets/nijbij-logo.svg) center/contain no-repeat;mask:url(/assets/nijbij-logo.svg) center/contain no-repeat}',
-    '.age-gate-title{font-size:clamp(1.5rem,3vw,1.85rem);font-weight:800;color:#1C2B1E;line-height:1.15;margin-bottom:12px}',
-    '.age-gate-sub{font-size:.94rem;color:#6B7C72;line-height:1.65;margin:0 auto 32px;max-width:320px}',
+    '.age-gate-logo{width:140px;aspect-ratio:120.16/109.74;margin:0 auto 28px;background:var(--color-card-link);-webkit-mask:url(/assets/nijbij-logo.svg) center/contain no-repeat;mask:url(/assets/nijbij-logo.svg) center/contain no-repeat}',
+    '.age-gate-title{font-size:clamp(1.5rem,3vw,1.85rem);font-weight:800;color:var(--color-card-heading);line-height:1.15;margin-bottom:12px}',
+    '.age-gate-sub{font-size:.94rem;color:var(--color-card-text);line-height:1.65;margin:0 auto 32px;max-width:320px}',
     '.age-gate-btns{display:flex;gap:12px}',
-    '.age-gate-btn{flex:1;padding:16px;font-size:1rem;font-weight:600;font-family:\'Inter\',system-ui,sans-serif;background:#2D5C3F;color:#F2EDE3;border:1.5px solid #2D5C3F;border-radius:10px;cursor:pointer;transition:background .2s,border-color .2s,transform .2s;box-sizing:border-box}',
-    '.age-gate-btn:hover{background:#4A8060;border-color:#4A8060;transform:translateY(-1px)}',
+    '.age-gate-btn{flex:1;padding:16px;font-size:1rem;font-weight:600;font-family:\'Inter\',system-ui,sans-serif;background:var(--color-card-link);color:var(--color-bg);border:1.5px solid var(--color-card-link);border-radius:10px;cursor:pointer;transition:background .2s,border-color .2s,transform .2s;box-sizing:border-box}',
+    '.age-gate-btn:hover{background:var(--color-accent);border-color:var(--color-accent);transform:translateY(-1px)}',
     '.age-gate-btn:active{transform:translateY(0)}',
-    '.age-gate-btn-no{background:transparent;color:#2D5C3F;border-color:#D5CDBE}',
-    '.age-gate-btn-no:hover{background:#fff;border-color:#2D5C3F}',
-    '.age-gate-denied-title{font-size:1.4rem;font-weight:700;color:#1C2B1E;margin-bottom:14px}',
-    '.age-gate-denied-msg{font-size:.95rem;color:#6B7C72;line-height:1.7}'
+    '.age-gate-btn-no{background:transparent;color:var(--color-card-link);border-color:var(--border)}',
+    '.age-gate-btn-no:hover{background:#fff;border-color:var(--color-card-link)}',
+    '.age-gate-denied-title{font-size:1.4rem;font-weight:700;color:var(--color-card-heading);margin-bottom:14px}',
+    '.age-gate-denied-msg{font-size:.95rem;color:var(--color-card-text);line-height:1.7}'
   ].join('');
   document.head.appendChild(s);
 
