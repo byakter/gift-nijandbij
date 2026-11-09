@@ -88,24 +88,15 @@
        Homepage Hero
     ================================================================ */
     .hero-home {
-      background: var(--warm-white);
+      background: var(--color-margarita);
       padding: calc(72px + 100px) 0 clamp(72px, 10vw, 120px);
       position: relative;
       overflow: hidden;
       text-align: center;
     }
 
-    .hero-home::before {
-      content: '';
-      position: absolute;
-      top: -60px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 900px;
-      height: 600px;
-      background: radial-gradient(ellipse at center, rgba(74,128,96,0.07) 0%, transparent 65%);
-      pointer-events: none;
-    }
+    /* No background glow: the hero is one flat cocktail colour */
+    .hero-home::before { content: none; }
 
     .hero-home-inner {
       position: relative;
@@ -173,7 +164,7 @@
        Services Section
     ================================================================ */
     .services {
-      background: var(--cream);
+      background: var(--color-bg);
       padding: clamp(72px, 10vw, 120px) 0;
       border-top: 1px solid var(--border);
     }
@@ -198,12 +189,20 @@
       background: var(--color-bg);
       border-radius: var(--radius);
       overflow: hidden;
-      border: 1px solid rgba(213,205,190,0.6);
+      border: 1px solid transparent;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
       transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
     }
+
+    /* Each card is one flat cocktail colour, a different one per row; none matches the cream
+       section behind them. Colours follow each photo's tone. */
+    .services-grid .service-card:nth-child(1) { background: var(--color-bloody-mary); } /* Gift Bank */
+    .services-grid .service-card:nth-child(2) { background: var(--color-aperol); }      /* Bar Services */
+    .services-grid .service-card:nth-child(3) { background: var(--color-mojito); }     /* Workshops */
+    .services .service-card--band { background: var(--color-margarita); }              /* Kits band */
+    .footer { background: var(--color-margarita); }
 
     .service-card:not(.service-card-disabled):hover {
       transform: translateY(-6px);
@@ -217,7 +216,7 @@
 
     .service-card-img {
       height: 200px;
-      background: color-mix(in srgb, var(--color-accent) 8%, transparent);
+      background: transparent;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -255,13 +254,17 @@
       flex-direction: column;
     }
 
-    .service-card-tag {
-      font-size: 0.66rem;
+    /* Label above the title. The selector outranks the description rule (.service-card-body p),
+       so the label always renders with these values. */
+    .service-card-body .service-card-tag {
+      flex: none;               /* never takes the card's spare height */
+      font-size: 0.88rem;
       font-weight: 600;
+      line-height: 1.68;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--color-accent);
-      margin-bottom: 8px;
+      color: var(--color-card-text);
+      margin-bottom: 24px;
     }
 
     .service-card-body h3 {
