@@ -2,7 +2,7 @@
 
 Read this file before making any visual or UI change. All colors, fonts, radii and spacing must come from the tokens below. Never hard-code a value that is not defined here; if something is missing, ask before adding it.
 
-The look is based on the original NIJ & BIJ site: warm cream, soft sage, pastel cocktail colors, clean Roboto typography, square shapes and real photography.
+The look is based on the original NIJ & BIJ site: warm cream, soft sage, pastel cocktail colors, clean Roboto typography, soft rounded shapes and real photography.
 
 ## Brand feeling
 Premium, warm, relaxed, with a playful wink. Calm pastel colors, generous white space, real photography as the hero. Nothing loud, neon, or glossy.
@@ -49,11 +49,27 @@ Color rules:
 - Main headings are large and in sentence case, not uppercase.
 
 ## Components
-- Shapes are square: no rounded corners on buttons or cards, no pill shapes.
-- Primary button: square, `--color-card-link` green background, cream text.
-- Secondary button: square, transparent background, 1px border, text in the same color as the border.
-- Cards: flat, square corners, no shadows. Card background is cream or a cocktail color.
+- Shapes are soft and rounded: pill buttons and rounded cards. No square corners.
+- Buttons are pills: `border-radius: 100px` (not a variable yet; set on `.btn` in site.css). Badges, tags and the bottle size selector use the same pill shape.
+- Primary button: pill, `--color-card-link` green background, cream text.
+- Secondary button: pill, transparent background, 1px border, text in the same color as the border.
+- Card corners:
+  - `--radius` (16px): service, product, shop, pricing and testimonial cards.
+  - 20px (not a variable yet): form cards (`.contact-card`), the article call-out box (`.article-cta`) and the age-check box.
+  - 14px (not a variable yet): small feature cards (`.why-card` on the gift page, `.included-card` on the bar page).
+  - 10–12px (not variables yet): form fields, order rows and small icon tiles.
+- Card shadows are soft and tinted with the dark green, from the shadow variables:
+  - `--shadow-sm` (0 2px 12px, dark green at 7%): at rest on service, product, shop and testimonial cards.
+  - `--shadow-lg` (0 10px 48px, dark green at 14%): on hover, together with a small upward lift. Pricing cards have no shadow at rest and use `--shadow-lg` on hover.
+  - `--shadow` (0 4px 28px, dark green at 9%): at rest on form cards, and on hover for the small feature cards, which have no shadow at rest.
+- Card background is cream or a cocktail color.
 - Spacing: generous. Sections need plenty of vertical breathing room.
+
+## Hero
+- The homepage hero is the one dark section: a flat `--color-card-link` (dark green) background, no glows or overlays.
+- Text is cream (`--color-bg`): the first heading line, the subtitle and the small tag above the heading. The tag uses subtle cream tints for its border and background.
+- The second heading line is the accent line, in `--color-aperol`.
+- Buttons are inverted: the primary button is cream with `--color-card-heading` text; secondary buttons have a 1px cream border and cream text.
 
 ## Bilingual
 - The site supports English (LTR) and Hebrew (RTL). Every layout must work correctly in both directions.
