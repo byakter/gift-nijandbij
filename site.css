@@ -998,6 +998,12 @@ body :is(.surface-margarita.surface-margarita, .surface-mojito.surface-mojito,
   color: var(--color-card-heading);
 }
 
+/* Outlined buttons on a cocktail surface: DESIGN.md secondary button, a 1px border in the text colour */
+body :is(.surface-margarita, .surface-mojito, .surface-bloody-mary, .surface-aperol) .btn-ghost {
+  border: 1px solid var(--color-text);
+  color: var(--color-text);
+}
+
 /* Pills (ingredients, event types) on a cocktail surface: a faint cream tint instead of the green
    one, so the text stays readable on every cocktail colour (6.5:1 on mojito) */
 body :is(.surface-margarita, .surface-mojito, .surface-bloody-mary, .surface-aperol) :is(.product-tag-pill, .event-pill) {
@@ -1242,8 +1248,20 @@ body :is(.surface-margarita, .surface-mojito, .surface-bloody-mary, .surface-ape
 .page-gifts .why-card,
 .page-gifts .contact-card { border-color: transparent; }
 
-/* Hero outlined button ("See Packages"): DESIGN.md secondary button, 1px border in the text colour */
-.page-gifts .hero .btn-ghost { border: 1px solid var(--color-text); color: var(--color-text); }
+
+/* ================================================================
+   Bar Services page (bar, EN + HE). Scoped to <body class="page-bar">.
+   Cocktail colours come from surface-* classes in the HTML; these rules
+   set the cream sections and remove the hero glows and the card edges.
+================================================================ */
+.page-bar .hero::before,
+.page-bar .hero::after { content: none; }                   /* flat surface, no glows */
+.page-bar .included,
+.page-bar .gallery,
+.page-bar .faq { background: var(--color-bg); }
+.page-bar .included-card,
+.page-bar .testimonial-card,
+.page-bar .contact-card { border-color: transparent; }
 
 /* ================================================================
    Forms: card, rows of fields, labels, inputs, error and success states.
