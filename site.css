@@ -975,6 +975,36 @@ ul  { list-style: none; }
 }
 
 /* ================================================================
+   Cocktail surfaces (DESIGN.md color rules). One class gives a hero,
+   section or card its flat cocktail background, and every text inside it
+   uses --color-card-heading: the text tokens are redirected for the whole
+   subtree, and any other text colour (accent tags, links) is overridden.
+   Buttons and form error messages keep their own colours.
+================================================================ */
+body .surface-margarita   { background: var(--color-margarita); }
+body .surface-mojito      { background: var(--color-mojito); }
+body .surface-bloody-mary { background: var(--color-bloody-mary); }
+body .surface-aperol      { background: var(--color-aperol); }
+
+:is(.surface-margarita, .surface-mojito, .surface-bloody-mary, .surface-aperol) {
+  --color-text: var(--color-card-heading);
+  --color-card-text: var(--color-card-heading);
+  color: var(--color-card-heading);
+}
+/* The doubled classes raise the specificity so this outranks page text rules such as
+   .hero h1 .accent or .pricing-card:not(.featured) .btn-pricing */
+body :is(.surface-margarita.surface-margarita, .surface-mojito.surface-mojito,
+         .surface-bloody-mary.surface-bloody-mary, .surface-aperol.surface-aperol) :not(.btn, .btn *, .form-error-msg) {
+  color: var(--color-card-heading);
+}
+
+/* Pills (ingredients, event types) on a cocktail surface: a faint cream tint instead of the green
+   one, so the text stays readable on every cocktail colour (6.5:1 on mojito) */
+body :is(.surface-margarita, .surface-mojito, .surface-bloody-mary, .surface-aperol) :is(.product-tag-pill, .event-pill) {
+  background: color-mix(in srgb, var(--color-bg) 35%, transparent);
+}
+
+/* ================================================================
    Homepage (index, EN + HE): dark hero, service cards and the base
    styles of the Kits band below. Rules that change the shared hero and
    the footer are scoped to <body class="page-home">, so the Kits and
@@ -1034,7 +1064,6 @@ ul  { list-style: none; }
   }
 }
 
-.page-home .footer { background: var(--color-margarita); }
 
 /* Services: section header and a 3-column grid of service cards (1 column at 860px and below) */
 .services {
@@ -1070,19 +1099,8 @@ ul  { list-style: none; }
   transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
 }
 
-/* Each card is one flat cocktail colour, a different one per row; none matches the cream
-   section behind them. Colours follow each photo's tone. */
-.services-grid .service-card:nth-child(1) { background: var(--color-bloody-mary); } /* Gift Bank */
-.services-grid .service-card:nth-child(2) { background: var(--color-aperol); }      /* Bar Services */
-.services .service-card--band { background: var(--color-margarita); }              /* Kits band */
-
-/* Mojito card: the olive is darker than the other cocktail colours, so every text in the
-   card (label, title, description, link and its arrow) uses the card heading green */
-.service-card--mojito { background: var(--color-mojito); }
-.service-card--mojito .service-card-body .service-card-tag,
-.service-card--mojito .service-card-body h3,
-.service-card--mojito .service-card-body p,
-.service-card--mojito .service-card-link { color: var(--color-card-heading); }
+/* Card colours: each card carries a surface-* class in the HTML (one cocktail colour per card,
+   a different one per row, following each photo's tone) */
 
 .service-card:not(.service-card-disabled):hover {
   transform: translateY(-6px);
@@ -1208,19 +1226,15 @@ ul  { list-style: none; }
    <body class="page-gifts">; the page's own layout stays in its inline styles.
    Sections alternate cream and a cocktail colour; every card is one flat
    cocktail colour, different from its row neighbours and from its section.
+   Cocktail colours come from surface-* classes in the HTML; these rules set
+   the cream sections and remove the glows and card edges.
 ================================================================ */
-.page-gifts .hero { background: var(--color-margarita); }
 .page-gifts .hero::before,
 .page-gifts .hero::after { content: none; }                 /* flat surface, no glows */
 .page-gifts .trusted { background: var(--color-bg); }
-.page-gifts .how { background: var(--color-aperol); }
 .page-gifts .uses { background: var(--color-bg); }
-.page-gifts .experiences { background: var(--color-bloody-mary); }
 .page-gifts .pricing { background: var(--color-bg); }
-.page-gifts .why { background: var(--color-margarita); }
 .page-gifts .qa-section { background: var(--color-bg); }
-.page-gifts .contact { background: var(--color-aperol); }
-.page-gifts .footer { background: var(--color-margarita); }
 
 /* Cards: flat cocktail surfaces (no beige edge) */
 .page-gifts .product-card,
@@ -1228,25 +1242,8 @@ ul  { list-style: none; }
 .page-gifts .why-card,
 .page-gifts .contact-card { border-color: transparent; }
 
-.page-gifts .products-grid .product-card:nth-child(1) { background: var(--color-aperol); }     /* Spritz Moment */
-.page-gifts .products-grid .product-card:nth-child(2) { background: var(--color-margarita); }  /* Trio Experience */
-.page-gifts .pricing-grid .pricing-card:nth-child(1) { background: var(--color-bloody-mary); }
-.page-gifts .pricing-grid .pricing-card:nth-child(3) { background: var(--color-aperol); }     /* the featured card stays dark green */
-.page-gifts .why-grid .why-card:nth-child(1) { background: var(--color-bloody-mary); }
-.page-gifts .why-grid .why-card:nth-child(2) { background: var(--color-aperol); }
-.page-gifts .why-grid .why-card:nth-child(4) { background: var(--color-bloody-mary); }
-.page-gifts .contact-card { background: var(--color-margarita); }
-
-/* Mojito cards (Botanical Mix, Your Own Order Portal): the same rule as .service-card--mojito on
-   the homepage: olive background, every text in the card heading green */
-.page-gifts .card--mojito { background: var(--color-mojito); }
-.page-gifts .card--mojito .product-tag,
-.page-gifts .card--mojito .product-abv,
-.page-gifts .card--mojito .product-body h3,
-.page-gifts .card--mojito .product-body p,
-.page-gifts .card--mojito .product-tag-pill,
-.page-gifts .card--mojito .why-text h3,
-.page-gifts .card--mojito .why-text p { color: var(--color-card-heading); }
+/* Hero outlined button ("See Packages"): DESIGN.md secondary button, 1px border in the text colour */
+.page-gifts .hero .btn-ghost { border: 1px solid var(--color-text); color: var(--color-text); }
 
 /* ================================================================
    Forms: card, rows of fields, labels, inputs, error and success states.

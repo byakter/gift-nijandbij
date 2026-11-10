@@ -28,14 +28,15 @@ Small accents (tiny details only, such as a badge or a price tag — never large
 
 Card text greens (used for all text inside cards, instead of black):
 - `--color-card-heading`: #1E3F2B — card titles.
-- `--color-card-text`: #5A7A65 — card body text and small labels.
+- `--color-card-text`: #5A7A65 — card body text and small labels, on cream backgrounds only.
 - `--color-card-link`: #2D5C3F — links and arrows inside cards.
 
 Color rules:
 - Alternate section backgrounds between cream and a cocktail color to create rhythm.
 - One cocktail color per section or card. Do not mix two cocktail colors in the same element.
 - Text inside cards never uses black; it uses the card text greens above.
-- On --color-mojito backgrounds, all text uses --color-card-heading for contrast.
+- On any cocktail-color background (`--color-margarita`, `--color-mojito`, `--color-bloody-mary`, `--color-aperol`), whether a hero, a section or a card, all text uses `--color-card-heading` for contrast: headings, small tags (such as "Set No."), labels, descriptions, pills and links. `--color-card-text` is used only on cream backgrounds.
+- In code, give the element one class: `surface-margarita`, `surface-mojito`, `surface-bloody-mary` or `surface-aperol` (site.css, "Cocktail surfaces"). It sets the background and applies this text rule to everything inside; buttons keep their own colors.
 
 ## Photography
 - Real photos are the main visual element. Natural light, vivid but not over-saturated colors, fresh ingredients and flowers.
@@ -77,7 +78,7 @@ Color rules:
   - Text is cream (`--color-bg`): the first heading line, the subtitle and the small tag above the heading. The tag uses subtle cream tints for its border and background.
   - The second heading line is the accent line, in `--color-aperol`.
   - Buttons are inverted: the primary button is cream with `--color-card-heading` text; secondary buttons have a 1px cream border and cream text.
-- All other heroes use a cocktail color or cream and follow the color rules for text: general text in `--color-text`, and on `--color-mojito` all text in `--color-card-heading`.
+- All other heroes use a cocktail color or cream and follow the color rules for text: on a cocktail-color hero all text uses `--color-card-heading`; on a cream hero general text uses `--color-text`.
 
 ## Page hero colors
 Each page has its own hero background, so the pages don't all look the same:
