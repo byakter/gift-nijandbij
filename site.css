@@ -1004,9 +1004,18 @@ body :is(.surface-margarita, .surface-mojito, .surface-bloody-mary, .surface-ape
   color: var(--color-text);
 }
 
-/* Pills (ingredients, event types) on a cocktail surface: a faint cream tint instead of the green
-   one, so the text stays readable on every cocktail colour (6.5:1 on mojito) */
-body :is(.surface-margarita, .surface-mojito, .surface-bloody-mary, .surface-aperol) :is(.product-tag-pill, .event-pill) {
+/* Heroes on a cocktail surface are flat: no background glows (DESIGN.md hero rule) */
+body .hero:is(.surface-margarita, .surface-mojito, .surface-bloody-mary, .surface-aperol)::before,
+body .hero:is(.surface-margarita, .surface-mojito, .surface-bloody-mary, .surface-aperol)::after { content: none; }
+
+/* Cards on a cocktail surface are one flat colour: no beige edge */
+body :is(.product-card, .pricing-card, .why-card, .included-card, .testimonial-card, .contact-card):is(.surface-margarita, .surface-mojito, .surface-bloody-mary, .surface-aperol) {
+  border-color: transparent;
+}
+
+/* Pills (ingredients, event types) and overline labels on a cocktail surface: a faint cream tint
+   instead of the green one, so the text stays readable on every cocktail colour (6.5:1 on mojito) */
+body :is(.surface-margarita, .surface-mojito, .surface-bloody-mary, .surface-aperol) :is(.product-tag-pill, .event-pill, .section-label) {
   background: color-mix(in srgb, var(--color-bg) 35%, transparent);
 }
 
@@ -1233,35 +1242,32 @@ body :is(.surface-margarita, .surface-mojito, .surface-bloody-mary, .surface-ape
    Sections alternate cream and a cocktail colour; every card is one flat
    cocktail colour, different from its row neighbours and from its section.
    Cocktail colours come from surface-* classes in the HTML; these rules set
-   the cream sections and remove the glows and card edges.
+   the cream sections.
 ================================================================ */
-.page-gifts .hero::before,
-.page-gifts .hero::after { content: none; }                 /* flat surface, no glows */
 .page-gifts .trusted { background: var(--color-bg); }
 .page-gifts .uses { background: var(--color-bg); }
 .page-gifts .pricing { background: var(--color-bg); }
 .page-gifts .qa-section { background: var(--color-bg); }
 
-/* Cards: flat cocktail surfaces (no beige edge) */
-.page-gifts .product-card,
-.page-gifts .pricing-card:not(.featured),
-.page-gifts .why-card,
-.page-gifts .contact-card { border-color: transparent; }
-
 
 /* ================================================================
    Bar Services page (bar, EN + HE). Scoped to <body class="page-bar">.
    Cocktail colours come from surface-* classes in the HTML; these rules
-   set the cream sections and remove the hero glows and the card edges.
+   set the cream sections.
 ================================================================ */
-.page-bar .hero::before,
-.page-bar .hero::after { content: none; }                   /* flat surface, no glows */
 .page-bar .included,
 .page-bar .gallery,
 .page-bar .faq { background: var(--color-bg); }
-.page-bar .included-card,
-.page-bar .testimonial-card,
-.page-bar .contact-card { border-color: transparent; }
+
+/* ================================================================
+   Workshops page (workshops, EN + HE). Scoped to <body class="page-workshops">.
+   Cocktail colours come from surface-* classes in the HTML; these rules
+   set the cream sections.
+================================================================ */
+.page-workshops .wk-how,
+.page-workshops .wk-cocktails,
+.page-workshops .wk-private,
+.page-workshops .contact { background: var(--color-bg); }
 
 /* ================================================================
    Forms: card, rows of fields, labels, inputs, error and success states.
