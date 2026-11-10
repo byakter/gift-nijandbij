@@ -44,13 +44,12 @@ Color rules:
 
 ## Typography
 - English: Roboto. Hebrew: Heebo (the Hebrew companion of Roboto; its Latin letters are Roboto's design). Both are self-hosted variable fonts covering weights 400–800, set through `--font`.
-- Weights in use today, the same in both languages:
+- Weights, the same in both languages (this is the rule; use these for new elements too):
   - 400: body text, subtitles, form fields.
   - 500: navigation links, footer links, small secondary labels.
   - 600: buttons, form labels, overlines and badges, FAQ questions, inline links.
   - 700: section titles and most card and box titles.
   - 800: page headings (heroes, article and legal titles), the logo wordmark, product names on the Kits page and large prices.
-- Heading weights are still to be decided (the original direction was 500 for headings and 400 for body); until then, keep the weights above.
 - Small labels above headings ("overlines", e.g. "YES!"): uppercase, small size, wide letter spacing.
 - Main headings are large and in sentence case, not uppercase.
 
