@@ -979,7 +979,9 @@ ul  { list-style: none; }
    section or card its flat cocktail background, and every text inside it
    uses --color-card-heading: the text tokens are redirected for the whole
    subtree, and any other text colour (accent tags, links) is overridden.
-   Buttons and form error messages keep their own colours.
+   Buttons, form error messages and inverted elements (dark background with
+   cream text: the out-of-stock badge, the selected bottle size) keep their
+   own colours.
 ================================================================ */
 body .surface-margarita   { background: var(--color-margarita); }
 body .surface-mojito      { background: var(--color-mojito); }
@@ -994,7 +996,7 @@ body .surface-aperol      { background: var(--color-aperol); }
 /* The doubled classes raise the specificity so this outranks page text rules such as
    .hero h1 .accent or .pricing-card:not(.featured) .btn-pricing */
 body :is(.surface-margarita.surface-margarita, .surface-mojito.surface-mojito,
-         .surface-bloody-mary.surface-bloody-mary, .surface-aperol.surface-aperol) :not(.btn, .btn *, .form-error-msg) {
+         .surface-bloody-mary.surface-bloody-mary, .surface-aperol.surface-aperol) :not(.btn, .btn *, .form-error-msg, .shop-card-badge, .shop-size span) {
   color: var(--color-card-heading);
 }
 
@@ -1005,11 +1007,11 @@ body :is(.surface-margarita, .surface-mojito, .surface-bloody-mary, .surface-ape
 }
 
 /* Heroes on a cocktail surface are flat: no background glows (DESIGN.md hero rule) */
-body .hero:is(.surface-margarita, .surface-mojito, .surface-bloody-mary, .surface-aperol)::before,
-body .hero:is(.surface-margarita, .surface-mojito, .surface-bloody-mary, .surface-aperol)::after { content: none; }
+body :is(.hero, .hero-home):is(.surface-margarita, .surface-mojito, .surface-bloody-mary, .surface-aperol)::before,
+body :is(.hero, .hero-home):is(.surface-margarita, .surface-mojito, .surface-bloody-mary, .surface-aperol)::after { content: none; }
 
 /* Cards on a cocktail surface are one flat colour: no beige edge */
-body :is(.product-card, .pricing-card, .why-card, .included-card, .testimonial-card, .contact-card):is(.surface-margarita, .surface-mojito, .surface-bloody-mary, .surface-aperol) {
+body :is(.product-card, .pricing-card, .why-card, .included-card, .testimonial-card, .contact-card, .shop-card):is(.surface-margarita, .surface-mojito, .surface-bloody-mary, .surface-aperol) {
   border-color: transparent;
 }
 
@@ -1268,6 +1270,14 @@ body :is(.surface-margarita, .surface-mojito, .surface-bloody-mary, .surface-ape
 .page-workshops .wk-cocktails,
 .page-workshops .wk-private,
 .page-workshops .contact { background: var(--color-bg); }
+
+/* ================================================================
+   Kits page (kits, EN + HE). Scoped to <body class="page-kits">.
+   Cocktail colours come from surface-* classes (sections in the HTML,
+   cards in kits.js); these rules set the cream sections.
+================================================================ */
+.page-kits #gift-boxes,
+.page-kits #order { background: var(--color-bg); }
 
 /* ================================================================
    Forms: card, rows of fields, labels, inputs, error and success states.

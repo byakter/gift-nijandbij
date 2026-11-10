@@ -241,9 +241,16 @@
   }
 
   /* Card shell shared by boxes and bottles; staggered fade-in per column */
-  function card(product, index, columns) {
+  /* Card colours (DESIGN.md): one surface-* class per card, cycling through a palette so that cards
+     next to each other never share a colour. A palette leaves out the colour of the section behind
+     its cards: the bottles sit on bloody-mary; the gift boxes sit on cream and use all four (a cycle
+     of four keeps any three neighbours in a row different). */
+  var BOX_SURFACES    = ['surface-margarita', 'surface-bloody-mary', 'surface-aperol', 'surface-mojito'];
+  var BOTTLE_SURFACES = ['surface-margarita', 'surface-aperol', 'surface-mojito'];
+
+  function card(product, index, columns, surfaces) {
     var col = index % columns;
-    var art = el('article', 'shop-card fade-up' + (col ? ' fade-up-d' + col : ''));
+    var art = el('article', 'shop-card ' + surfaces[index % surfaces.length] + ' fade-up' + (col ? ' fade-up-d' + col : ''));
     if (product.available === false) art.classList.add('is-unavailable');
     art.setAttribute('aria-label', product.name);
     art.appendChild(cardImage(product));
@@ -258,7 +265,7 @@
 
   /* ── Gift boxes ───────────────────────────────────────────────── */
   function boxCard(box, index) {
-    var c = card(box, index, 3);
+    var c = card(box, index, 3, BOX_SURFACES);
     var items = local(box.contents) || [];
     if (items.length) {
       c.body.appendChild(el('p', 'shop-card-includes-label', t.includes));
@@ -319,7 +326,7 @@
   }
 
   function bottleCard(bottle, index) {
-    var c = card(bottle, index, 2);
+    var c = card(bottle, index, 2, BOTTLE_SURFACES);
     var prices = bottle.prices || {};
     var sizes = SIZES.filter(function (s) { return prices[s] != null; });
     var price = priceLine(prices[sizes[0]]);
@@ -399,7 +406,7 @@
 
   orderRoot.innerHTML =
     '<form id="kits-order-form" class="order-layout" novalidate>' +
-      '<div class="contact-card">' +
+      '<div class="contact-card surface-aperol">' +
         '<fieldset class="order-block">' +
           '<legend class="order-block-title">' + esc(t.itemsTitle) + '</legend>' +
           '<div class="order-items" id="ko-items"></div>' +
@@ -432,7 +439,7 @@
           '</div>' +
         '</fieldset>' +
       '</div>' +
-      '<div class="contact-card order-side" role="region" aria-labelledby="ko-summary-title">' +
+      '<div class="contact-card order-side surface-margarita" role="region" aria-labelledby="ko-summary-title">' +
         '<h3 class="order-summary-title" id="ko-summary-title">' + esc(t.summaryTitle) + '</h3>' +
         '<p class="order-summary-vat">' + esc(t.summaryVat) + '</p>' +
         '<div id="ko-summary"></div>' +
@@ -449,7 +456,7 @@
         '<input type="text" id="ko-gotcha" name="_gotcha" tabindex="-1" autocomplete="off">' +
       '</div>' +
     '</form>' +
-    '<div class="contact-card form-success order-success" id="ko-success" style="display: none" role="status" aria-live="polite">' +
+    '<div class="contact-card form-success order-success surface-aperol" id="ko-success" style="display: none" role="status" aria-live="polite">' +
       '<div class="form-success-icon" aria-hidden="true">' +
         '<svg viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>' +
       '</div>' +
