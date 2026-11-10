@@ -1204,6 +1204,51 @@ ul  { list-style: none; }
 }
 
 /* ================================================================
+   Gift Bank page (gifts, EN + HE): cocktail colours. Scoped to
+   <body class="page-gifts">; the page's own layout stays in its inline styles.
+   Sections alternate cream and a cocktail colour; every card is one flat
+   cocktail colour, different from its row neighbours and from its section.
+================================================================ */
+.page-gifts .hero { background: var(--color-margarita); }
+.page-gifts .hero::before,
+.page-gifts .hero::after { content: none; }                 /* flat surface, no glows */
+.page-gifts .trusted { background: var(--color-bg); }
+.page-gifts .how { background: var(--color-aperol); }
+.page-gifts .uses { background: var(--color-bg); }
+.page-gifts .experiences { background: var(--color-bloody-mary); }
+.page-gifts .pricing { background: var(--color-bg); }
+.page-gifts .why { background: var(--color-margarita); }
+.page-gifts .qa-section { background: var(--color-bg); }
+.page-gifts .contact { background: var(--color-aperol); }
+.page-gifts .footer { background: var(--color-margarita); }
+
+/* Cards: flat cocktail surfaces (no beige edge) */
+.page-gifts .product-card,
+.page-gifts .pricing-card:not(.featured),
+.page-gifts .why-card,
+.page-gifts .contact-card { border-color: transparent; }
+
+.page-gifts .products-grid .product-card:nth-child(1) { background: var(--color-aperol); }     /* Spritz Moment */
+.page-gifts .products-grid .product-card:nth-child(2) { background: var(--color-margarita); }  /* Trio Experience */
+.page-gifts .pricing-grid .pricing-card:nth-child(1) { background: var(--color-bloody-mary); }
+.page-gifts .pricing-grid .pricing-card:nth-child(3) { background: var(--color-aperol); }     /* the featured card stays dark green */
+.page-gifts .why-grid .why-card:nth-child(1) { background: var(--color-bloody-mary); }
+.page-gifts .why-grid .why-card:nth-child(2) { background: var(--color-aperol); }
+.page-gifts .why-grid .why-card:nth-child(4) { background: var(--color-bloody-mary); }
+.page-gifts .contact-card { background: var(--color-margarita); }
+
+/* Mojito cards (Botanical Mix, Your Own Order Portal): the same rule as .service-card--mojito on
+   the homepage: olive background, every text in the card heading green */
+.page-gifts .card--mojito { background: var(--color-mojito); }
+.page-gifts .card--mojito .product-tag,
+.page-gifts .card--mojito .product-abv,
+.page-gifts .card--mojito .product-body h3,
+.page-gifts .card--mojito .product-body p,
+.page-gifts .card--mojito .product-tag-pill,
+.page-gifts .card--mojito .why-text h3,
+.page-gifts .card--mojito .why-text p { color: var(--color-card-heading); }
+
+/* ================================================================
    Forms: card, rows of fields, labels, inputs, error and success states.
    Same values as the inline copies on bar and workshops (EN + HE); bar.html (EN) also
    sets .form-row { align-items: end }, which the other copies don't, so it stays out of here.

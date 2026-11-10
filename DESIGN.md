@@ -71,10 +71,24 @@ Color rules:
 - Spacing: generous. Sections need plenty of vertical breathing room.
 
 ## Hero
-- The homepage hero is the one dark section: a flat `--color-card-link` (dark green) background, no glows or overlays.
-- Text is cream (`--color-bg`): the first heading line, the subtitle and the small tag above the heading. The tag uses subtle cream tints for its border and background.
-- The second heading line is the accent line, in `--color-aperol`.
-- Buttons are inverted: the primary button is cream with `--color-card-heading` text; secondary buttons have a 1px cream border and cream text.
+- Every hero is one flat background color, with no glows or overlays. Each page has its own hero color (see "Page hero colors").
+- The dark hero belongs to the homepage only:
+  - A flat `--color-card-link` (dark green) background.
+  - Text is cream (`--color-bg`): the first heading line, the subtitle and the small tag above the heading. The tag uses subtle cream tints for its border and background.
+  - The second heading line is the accent line, in `--color-aperol`.
+  - Buttons are inverted: the primary button is cream with `--color-card-heading` text; secondary buttons have a 1px cream border and cream text.
+- All other heroes use a cocktail color or cream and follow the color rules for text: general text in `--color-text`, and on `--color-mojito` all text in `--color-card-heading`.
+
+## Page hero colors
+Each page has its own hero background, so the pages don't all look the same:
+- Homepage: `--color-card-link` (dark green), the dark hero described above.
+- Gift Bank: `--color-margarita`.
+- Bar Services: `--color-aperol`.
+- Workshops: `--color-bloody-mary`.
+- Kits: `--color-mojito`.
+- Home bar guide, privacy and 404: `--color-bg` (cream).
+
+Rule: the first section after the hero must never use the same color as the hero.
 
 ## Bilingual
 - The site supports English (LTR) and Hebrew (RTL). Every layout must work correctly in both directions.
