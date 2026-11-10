@@ -554,14 +554,14 @@
 
       .form-group input.field-error,
       .form-group select.field-error {
-        border-color: #b83232;
+        border-color: var(--color-error);
       }
 
       .form-error-msg {
         display: none;
         font-size: 0.84rem;
-        color: #b83232;
-        background: rgba(184, 50, 50, 0.06);
+        color: var(--color-error);
+        background: color-mix(in srgb, var(--color-error) 6%, transparent);
         border-radius: 8px;
         padding: 10px 14px;
       }
@@ -1191,7 +1191,7 @@
       </section>
 
       <!-- ── Contact / Quote Form ─────────────────────────────────────── -->
-      <section class="contact" id="quote" aria-labelledby="quote-title">
+      <section class="contact surface-aperol" id="quote" aria-labelledby="quote-title">
         <div class="container">
           <div class="contact-wrap">
             <div class="contact-left fade-up">
@@ -1205,7 +1205,7 @@
               </p>
             </div>
 
-            <div class="contact-card surface-aperol fade-up fade-up-d1">
+            <div class="contact-card fade-up fade-up-d1">
               <div id="wq-form-wrap">
                 <form id="workshop-quote-form" class="contact-form" novalidate>
                   <input type="hidden" name="service" value="workshops" />

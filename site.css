@@ -57,7 +57,6 @@
 :root {
   /* Colour tokens from DESIGN.md: use only these for colour */
   --color-bg:           #FFFCF1;   /* warm cream: page background */
-  --color-text:         #000000;   /* general page text and headings outside cards */
   --color-frame:        #FFECC1;   /* warm yellow: thin page border, subtle dividers */
   --color-accent:       #589F7E;   /* brand green: announcement bar, small highlights */
   --color-margarita:    #CFD9C1;   /* light sage: primary section colour, footer */
@@ -66,8 +65,8 @@
   --color-aperol:       #EACFB2;   /* soft peach */
   --color-tomato:       #B85C50;   /* tiny accents only */
   --color-orange:       #F8A870;   /* tiny accents only */
+  --color-error:        #B42318;   /* form errors, on cream form cards only: 6.4:1 */
   --color-card-heading: #1E3F2B;   /* card titles */
-  --color-card-text:    #5A7A65;   /* card body text, small labels */
   --color-card-link:    #2D5C3F;   /* links and arrows inside cards; primary button */
 
   /* Older colours not in DESIGN.md yet (section backgrounds, borders, image wells):
@@ -86,6 +85,13 @@
   --ease:        cubic-bezier(0.25, 0.46, 0.45, 0.94);
   --wa-offset:   28px;   /* WhatsApp float: distance from viewport edge */
   --wa-size:     58px;   /* WhatsApp float: button size */
+}
+
+/* The two text tokens that cocktail surfaces redirect. Form cards declare them again, so a cream
+   form card inside a coloured section gets the cream values back (see "Cocktail surfaces"). */
+:root, body .contact-card {
+  --color-text:         #000000;   /* general page text and headings outside cards */
+  --color-card-text:    #5A7A65;   /* card body text, small labels */
 }
 
 /* Hebrew pages: Heebo for everything, including English product names */
@@ -885,6 +891,11 @@ ul  { list-style: none; }
   margin-bottom: 16px;
 }
 
+/* Overline labels on cream: the darker card green on the same pale green tint, so the small text
+   passes 4.5:1. The body prefix outranks the pages' inline copies of .section-label; on a cocktail
+   surface the surface rules still make the text --color-card-heading. */
+body :is(.section-label, .article-kicker) { color: var(--color-card-link); }
+
 .section-title {
   font-size: clamp(1.75rem, 3.2vw, 2.6rem);
   font-weight: 700;
@@ -988,6 +999,11 @@ body .surface-mojito      { background: var(--color-mojito); }
 body .surface-bloody-mary { background: var(--color-bloody-mary); }
 body .surface-aperol      { background: var(--color-aperol); }
 
+/* Exception: form cards and order summaries are always cream (DESIGN.md). Inside a coloured section
+   they keep the cream rules: the text tokens are declared again on the card (top of this file),
+   its text inherits --color-text as on a cream section, and the rules below skip .contact-card. */
+body :is(.surface-margarita, .surface-mojito, .surface-bloody-mary, .surface-aperol) .contact-card { color: var(--color-text); }
+
 :is(.surface-margarita, .surface-mojito, .surface-bloody-mary, .surface-aperol) {
   --color-text: var(--color-card-heading);
   --color-card-text: var(--color-card-heading);
@@ -996,12 +1012,12 @@ body .surface-aperol      { background: var(--color-aperol); }
 /* The doubled classes raise the specificity so this outranks page text rules such as
    .hero h1 .accent or .pricing-card:not(.featured) .btn-pricing */
 body :is(.surface-margarita.surface-margarita, .surface-mojito.surface-mojito,
-         .surface-bloody-mary.surface-bloody-mary, .surface-aperol.surface-aperol) :not(.btn, .btn *, .form-error-msg, .shop-card-badge, .shop-size span) {
+         .surface-bloody-mary.surface-bloody-mary, .surface-aperol.surface-aperol) :not(.btn, .btn *, .form-error-msg, .shop-card-badge, .shop-size span, .contact-card, .contact-card *) {
   color: var(--color-card-heading);
 }
 
 /* Outlined buttons on a cocktail surface: DESIGN.md secondary button, a 1px border in the text colour */
-body :is(.surface-margarita, .surface-mojito, .surface-bloody-mary, .surface-aperol) .btn-ghost {
+body :is(.surface-margarita, .surface-mojito, .surface-bloody-mary, .surface-aperol) .btn-ghost:not(.contact-card *) {
   border: 1px solid var(--color-text);
   color: var(--color-text);
 }
@@ -1017,7 +1033,7 @@ body :is(.product-card, .pricing-card, .why-card, .included-card, .testimonial-c
 
 /* Pills (ingredients, event types) and overline labels on a cocktail surface: a faint cream tint
    instead of the green one, so the text stays readable on every cocktail colour (6.5:1 on mojito) */
-body :is(.surface-margarita, .surface-mojito, .surface-bloody-mary, .surface-aperol) :is(.product-tag-pill, .event-pill, .section-label) {
+body :is(.surface-margarita, .surface-mojito, .surface-bloody-mary, .surface-aperol) :is(.product-tag-pill, .event-pill, .section-label):not(.contact-card *) {
   background: color-mix(in srgb, var(--color-bg) 35%, transparent);
 }
 
@@ -1268,16 +1284,14 @@ body :is(.surface-margarita, .surface-mojito, .surface-bloody-mary, .surface-ape
 ================================================================ */
 .page-workshops .wk-how,
 .page-workshops .wk-cocktails,
-.page-workshops .wk-private,
-.page-workshops .contact { background: var(--color-bg); }
+.page-workshops .wk-private { background: var(--color-bg); }
 
 /* ================================================================
    Kits page (kits, EN + HE). Scoped to <body class="page-kits">.
    Cocktail colours come from surface-* classes (sections in the HTML,
    cards in kits.js); these rules set the cream sections.
 ================================================================ */
-.page-kits #gift-boxes,
-.page-kits #order { background: var(--color-bg); }
+.page-kits #gift-boxes { background: var(--color-bg); }
 
 /* ================================================================
    Forms: card, rows of fields, labels, inputs, error and success states.
@@ -1363,14 +1377,14 @@ body :is(.surface-margarita, .surface-mojito, .surface-bloody-mary, .surface-ape
 
 .form-group input.field-error,
 .form-group select.field-error {
-  border-color: #b83232;
+  border-color: var(--color-error);
 }
 
 .form-error-msg {
   display: none;
   font-size: 0.84rem;
-  color: #b83232;
-  background: rgba(184,50,50,0.06);
+  color: var(--color-error);
+  background: color-mix(in srgb, var(--color-error) 6%, transparent);
   border-radius: 8px;
   padding: 10px 14px;
 }
@@ -1410,6 +1424,21 @@ body :is(.surface-margarita, .surface-mojito, .surface-bloody-mary, .surface-ape
 @media (max-width: 640px) {
   .form-row { grid-template-columns: 1fr; }
 }
+
+/* Form cards and order summaries are always cream (DESIGN.md), even inside a coloured section, so
+   fields and errors are always read on cream. The body prefix outranks the pages' inline copies. */
+body .contact-card { background: var(--color-bg); }
+
+/* Fields on the cream form cards: borders, placeholders and focus states that read at 3:1 or more
+   (placeholder text 4.5:1), using the card greens. Invalid fields keep their --color-error border. */
+body .form-group :is(input, select, textarea),
+body .order-choice { border-color: var(--color-card-text); }
+body .form-group :is(input, textarea)::placeholder { color: var(--color-card-link); }
+body .form-group :is(input, select, textarea):focus {
+  border-color: var(--color-card-link);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-card-link) 70%, transparent);
+}
+body .form-group .field-error:focus { border-color: var(--color-error); }
 
 /* ================================================================
    Shop: product sections with a centered header and a card grid
@@ -1852,7 +1881,7 @@ body :is(.surface-margarita, .surface-mojito, .surface-bloody-mary, .surface-ape
   padding-left: 40px;
 }
 
-.order-item-remove:hover { border-color: #b83232; color: #b83232; background: rgba(184,50,50,0.04); }
+.order-item-remove:hover { border-color: var(--color-error); color: var(--color-error); background: color-mix(in srgb, var(--color-error) 4%, transparent); }
 .order-item-remove:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 .order-item-remove svg { width: 16px; height: 16px; }
 
@@ -1897,7 +1926,7 @@ body :is(.surface-margarita, .surface-mojito, .surface-bloody-mary, .surface-ape
   cursor: pointer;
 }
 .order-choice input:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
-.order-choice.field-error { border-color: #b83232; }
+.order-choice.field-error { border-color: var(--color-error); }
 .order-address[hidden] { display: none; }
 
 /* Summary */

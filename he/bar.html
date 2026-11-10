@@ -716,15 +716,15 @@
     }
 
     .form-group input.field-error,
-    .form-group select.field-error { border-color: #b83232; }
+    .form-group select.field-error { border-color: var(--color-error); }
 
     .form-group input[type="tel"] { direction: ltr; text-align: right; }
 
     .form-error-msg {
       display: none;
       font-size: 0.84rem;
-      color: #b83232;
-      background: rgba(184,50,50,0.06);
+      color: var(--color-error);
+      background: color-mix(in srgb, var(--color-error) 6%, transparent);
       border-radius: 8px;
       padding: 10px 14px;
     }
@@ -1167,7 +1167,7 @@
             <p class="section-sub">ספרו לנו על האירוע שלכם ונחזור עם הצעה מותאמת אישית.</p>
           </div>
 
-          <div class="contact-card surface-margarita fade-up fade-up-d1">
+          <div class="contact-card fade-up fade-up-d1">
             <div id="bq-form-wrap">
               <form id="bar-quote-form" class="contact-form" novalidate>
                 <div class="form-row">

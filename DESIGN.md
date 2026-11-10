@@ -26,6 +26,9 @@ Small accents (tiny details only, such as a badge or a price tag — never large
 - `--color-tomato`: #B85C50
 - `--color-orange`: #F8A870
 
+Form errors:
+- `--color-error`: #B42318 — clear red for form error messages, invalid field borders and the hover state of a "remove" control (the Kits order rows) only. Errors only appear on cream form cards, where it reads at 6.4:1. Never use another red for errors.
+
 Card text greens (used for all text inside cards, instead of black):
 - `--color-card-heading`: #1E3F2B — card titles.
 - `--color-card-text`: #5A7A65 — card body text and small labels, on cream backgrounds only.
@@ -36,6 +39,7 @@ Color rules:
 - One cocktail color per section or card. Do not mix two cocktail colors in the same element.
 - Text inside cards never uses black; it uses the card text greens above.
 - On any cocktail-color background (`--color-margarita`, `--color-mojito`, `--color-bloody-mary`, `--color-aperol`), whether a hero, a section or a card, all text uses `--color-card-heading` for contrast: headings, small tags (such as "Set No."), labels, descriptions, pills and links. `--color-card-text` is used only on cream backgrounds.
+- Form cards and order summaries are always cream, even inside colored sections.
 - In code, give the element one class: `surface-margarita`, `surface-mojito`, `surface-bloody-mary` or `surface-aperol` (site.css, "Cocktail surfaces"). It sets the background and applies this text rule to everything inside; buttons keep their own colors.
 
 ## Photography

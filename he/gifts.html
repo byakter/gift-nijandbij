@@ -717,41 +717,6 @@
       color: var(--color-card-text);
     }
 
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      background: var(--color-bg);
-      border: 1.5px solid var(--border);
-      color: var(--color-card-heading);
-      font-family: var(--font);
-      font-size: 0.92rem;
-      font-weight: 400;
-      padding: 13px 16px;
-      border-radius: 10px;
-      outline: none;
-      transition: border-color 0.25s, box-shadow 0.25s;
-      width: 100%;
-      -webkit-appearance: none;
-      appearance: none;
-    }
-
-    .form-group input::placeholder,
-    .form-group textarea::placeholder { color: color-mix(in srgb, var(--color-card-text) 40%, transparent); }
-
-    .form-group select {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235A7A65' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 14px center;
-      padding-right: 40px;
-    }
-
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-      border-color: var(--color-accent);
-      box-shadow: 0 0 0 3px rgba(74,128,96,0.1);
-    }
-
     .form-success {
       display: none;
       text-align: center;
@@ -1404,7 +1369,7 @@
             </div>
           </div>
 
-          <div class="contact-card surface-margarita fade-up fade-up-d1">
+          <div class="contact-card fade-up fade-up-d1">
             <form id="lead-form" class="contact-form" action="https://formspree.io/f/mjgzkkpy" method="POST">
               <div class="form-row">
                 <div class="form-group">
@@ -1442,7 +1407,7 @@
                 <p>קיבלנו את הפרטים שלכם וניצור קשר תוך 24 שעות.</p>
               </div>
 
-              <p id="lead-error" role="alert" style="display:none; color:#c0392b; font-size:0.88rem; margin-bottom:10px;">משהו השתבש. נסו שוב, או פנו אלינו בוואטסאפ.</p>
+              <p class="form-error-msg" id="lead-error" role="alert">משהו השתבש. נסו שוב, או פנו אלינו בוואטסאפ.</p>
               <button type="submit" class="btn btn-primary btn-full btn-lg">בואו נדבר</button>
             </form>
           </div>

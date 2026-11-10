@@ -406,7 +406,7 @@
 
   orderRoot.innerHTML =
     '<form id="kits-order-form" class="order-layout" novalidate>' +
-      '<div class="contact-card surface-aperol">' +
+      '<div class="contact-card">' +
         '<fieldset class="order-block">' +
           '<legend class="order-block-title">' + esc(t.itemsTitle) + '</legend>' +
           '<div class="order-items" id="ko-items"></div>' +
@@ -439,7 +439,7 @@
           '</div>' +
         '</fieldset>' +
       '</div>' +
-      '<div class="contact-card order-side surface-margarita" role="region" aria-labelledby="ko-summary-title">' +
+      '<div class="contact-card order-side" role="region" aria-labelledby="ko-summary-title">' +
         '<h3 class="order-summary-title" id="ko-summary-title">' + esc(t.summaryTitle) + '</h3>' +
         '<p class="order-summary-vat">' + esc(t.summaryVat) + '</p>' +
         '<div id="ko-summary"></div>' +
@@ -456,7 +456,7 @@
         '<input type="text" id="ko-gotcha" name="_gotcha" tabindex="-1" autocomplete="off">' +
       '</div>' +
     '</form>' +
-    '<div class="contact-card form-success order-success surface-aperol" id="ko-success" style="display: none" role="status" aria-live="polite">' +
+    '<div class="contact-card form-success order-success" id="ko-success" style="display: none" role="status" aria-live="polite">' +
       '<div class="form-success-icon" aria-hidden="true">' +
         '<svg viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>' +
       '</div>' +
