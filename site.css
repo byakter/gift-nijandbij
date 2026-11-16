@@ -1568,7 +1568,7 @@ body .form-group .field-error:focus { border-color: var(--color-error); }
   margin-bottom: 8px;
 }
 
-/* flex: 1 pushes price and button to the bottom, so buttons line up across a row */
+/* flex: 1 pushes price and button to the bottom (gift box cards line up through the subgrid below) */
 .shop-card-includes {
   display: flex;
   flex-direction: column;
@@ -1651,6 +1651,37 @@ body .form-group .field-error:focus { border-color: var(--color-error); }
 @media (max-width: 640px) {
   .shop-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
 }
+
+/* Gift box cards: each part (photo, name, tagline, description, "includes" label, list, flavour,
+   price, button) sits on a row shared by the whole row of cards (subgrid), so the parts line up
+   across the row. Space left by a shorter part stays next to that part, e.g. under a one-line
+   description, instead of collecting above the price. The list also takes the flavour row in
+   cards without a flavour dropdown, so the dropdown doesn't push the other prices down.
+   The 24px between card rows is a card margin: a grid row gap would also open inside empty rows.
+   The grid's negative margin cancels the margin under the last row. Bottles keep their own layout. */
+.shop-grid:not(.shop-grid--bottles) { row-gap: 0; margin-bottom: -24px; }
+.shop-grid:not(.shop-grid--bottles) .shop-card {
+  display: grid;
+  grid-row: span 9;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  margin-bottom: 24px;
+}
+.shop-grid:not(.shop-grid--bottles) .shop-card-body {
+  grid-row: 2 / span 8;
+  display: grid;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+}
+.shop-grid:not(.shop-grid--bottles) .shop-card-name            { grid-row: 1; }
+.shop-grid:not(.shop-grid--bottles) .shop-card-tagline         { grid-row: 2; }
+.shop-grid:not(.shop-grid--bottles) .shop-card-desc            { grid-row: 3; }
+.shop-grid:not(.shop-grid--bottles) .shop-card-includes-label  { grid-row: 4; }
+.shop-grid:not(.shop-grid--bottles) .shop-card-includes        { grid-row: 5 / 7; }
+.shop-grid:not(.shop-grid--bottles) .shop-card-body:has(.shop-flavour) .shop-card-includes { grid-row: 5; }
+.shop-grid:not(.shop-grid--bottles) .shop-flavour              { grid-row: 6; }
+.shop-grid:not(.shop-grid--bottles) .shop-card-price           { grid-row: 7; }
+.shop-grid:not(.shop-grid--bottles) .shop-card-body > .btn     { grid-row: 8; }
 
 /* Bottle cards: horizontal, a portrait photo beside the text. Scoped to the bottles grid, so the
    gift box cards are unchanged. No left/right rules: flex and grid follow the page direction, so
