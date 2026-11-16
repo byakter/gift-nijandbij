@@ -1027,7 +1027,7 @@ body :is(.hero, .hero-home):is(.surface-margarita, .surface-mojito, .surface-blo
 body :is(.hero, .hero-home):is(.surface-margarita, .surface-mojito, .surface-bloody-mary, .surface-aperol)::after { content: none; }
 
 /* Cards on a cocktail surface are one flat colour: no beige edge */
-body :is(.product-card, .pricing-card, .why-card, .included-card, .testimonial-card, .contact-card, .shop-card):is(.surface-margarita, .surface-mojito, .surface-bloody-mary, .surface-aperol) {
+body :is(.product-card, .pricing-card, .why-card, .included-card, .testimonial-card, .contact-card, .shop-card, .article-cta):is(.surface-margarita, .surface-mojito, .surface-bloody-mary, .surface-aperol) {
   border-color: transparent;
 }
 
@@ -1292,6 +1292,16 @@ body :is(.surface-margarita, .surface-mojito, .surface-bloody-mary, .surface-ape
    cards in kits.js); these rules set the cream sections.
 ================================================================ */
 .page-kits #gift-boxes { background: var(--color-bg); }
+
+/* ================================================================
+   404 page (404, EN + HE). Scoped to <body class="page-404">.
+   A flat cream hero (DESIGN.md): no warm-white background, no glow.
+   The home bar guide and privacy pages need no page rules: their
+   headers already sit on the cream page, and their boxes take their
+   colour from surface-* classes.
+================================================================ */
+.page-404 .hero-home { background: var(--color-bg); }
+.page-404 .hero-home::before { content: none; }
 
 /* ================================================================
    Forms: card, rows of fields, labels, inputs, error and success states.
