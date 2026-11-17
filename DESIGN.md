@@ -60,14 +60,15 @@ Color rules:
 
 ## Components
 - Shapes are soft and rounded: pill buttons and rounded cards. No square corners.
-- Buttons are pills: `border-radius: 100px` (not a variable yet; set on `.btn` in site.css). Badges, tags and the bottle size selector use the same pill shape.
+- Buttons are pills: `--radius-pill` (100px). Badges, tags and the bottle size selector use the same pill shape.
 - Primary button: pill, `--color-card-link` green background, cream text.
 - Secondary button: pill, transparent background, 1px border, text in the same color as the border.
 - Card corners:
   - `--radius` (16px): service, product, shop, pricing and testimonial cards.
-  - 20px (not a variable yet): form cards (`.contact-card`), the article call-out box (`.article-cta`) and the age-check box.
-  - 14px (not a variable yet): small feature cards (`.why-card` on the gift page, `.included-card` on the bar page).
-  - 10–12px (not variables yet): form fields, order rows and small icon tiles.
+  - `--radius-lg` (20px): form cards (`.contact-card`), the article call-out box (`.article-cta`) and the age-check box.
+  - `--radius-md` (14px): small feature cards (`.why-card` on the gift page, `.included-card` on the bar page).
+  - `--radius-sm` (12px): Kits order rows, small icon tiles and success boxes.
+  - `--radius-xs` (10px): form fields, delivery choices, small buttons, tables and the guide's tip boxes.
 - Card shadows are soft and tinted with the dark green, from the shadow variables:
   - `--shadow-sm` (0 2px 12px, dark green at 7%): at rest on service, product, shop and testimonial cards.
   - `--shadow-lg` (0 10px 48px, dark green at 14%): on hover, together with a small upward lift. Pricing cards have no shadow at rest and use `--shadow-lg` on hover.

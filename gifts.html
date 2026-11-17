@@ -177,7 +177,7 @@
       color: var(--color-accent);
       background: color-mix(in srgb, var(--color-accent) 10%, transparent);
       padding: 5px 14px;
-      border-radius: 100px;
+      border-radius: var(--radius-pill);
       margin-bottom: 16px;
     }
 
@@ -275,7 +275,7 @@
       background: color-mix(in srgb, var(--color-card-link) 8%, transparent);
       border: 1px solid color-mix(in srgb, var(--color-card-link) 14%, transparent);
       padding: 7px 16px;
-      border-radius: 100px;
+      border-radius: var(--radius-pill);
       font-size: 0.78rem;
       font-weight: 600;
       color: var(--color-card-link);
@@ -565,7 +565,7 @@
       color: var(--color-card-link);
       background: color-mix(in srgb, var(--color-card-link) 7%, transparent);
       padding: 3px 10px;
-      border-radius: 100px;
+      border-radius: var(--radius-pill);
     }
 
     /* ================================================================
@@ -598,7 +598,7 @@
       gap: 18px;
       align-items: flex-start;
       background: var(--color-bg);
-      border-radius: 14px;
+      border-radius: var(--radius-md);
       padding: 26px 24px;
       border: 1px solid rgba(213,205,190,0.7);
       transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease);
@@ -612,7 +612,7 @@
       width: 46px;
       height: 46px;
       background: color-mix(in srgb, var(--color-card-link) 8%, transparent);
-      border-radius: 12px;
+      border-radius: var(--radius-sm);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -685,7 +685,7 @@
 
     .contact-card {
       background: var(--cream);
-      border-radius: 20px;
+      border-radius: var(--radius-lg);
       padding: clamp(28px, 4vw, 48px);
       border: 1.5px solid var(--border);
       box-shadow: var(--shadow);
@@ -722,7 +722,7 @@
       text-align: center;
       padding: 32px 20px;
       background: color-mix(in srgb, var(--color-card-link) 6%, transparent);
-      border-radius: 12px;
+      border-radius: var(--radius-sm);
       border: 1px solid color-mix(in srgb, var(--color-card-link) 12%, transparent);
     }
 

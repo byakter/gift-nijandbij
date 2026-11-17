@@ -54,7 +54,7 @@
       color: var(--color-accent);
       background: color-mix(in srgb, var(--color-accent) 10%, transparent);
       padding: 5px 14px;
-      border-radius: 100px;
+      border-radius: var(--radius-pill);
       margin-bottom: 16px;
     }
 
@@ -153,7 +153,7 @@
       background: color-mix(in srgb, var(--color-card-link) 8%, transparent);
       border: 1px solid color-mix(in srgb, var(--color-card-link) 14%, transparent);
       padding: 7px 16px;
-      border-radius: 100px;
+      border-radius: var(--radius-pill);
       font-size: 0.78rem;
       font-weight: 600;
       color: var(--color-card-link);
@@ -225,7 +225,7 @@
 
     .included-card {
       background: var(--color-bg);
-      border-radius: 14px;
+      border-radius: var(--radius-md);
       padding: 28px 24px;
       border: 1px solid rgba(213,205,190,0.7);
       display: flex;
@@ -242,7 +242,7 @@
       width: 46px;
       height: 46px;
       background: color-mix(in srgb, var(--color-card-link) 8%, transparent);
-      border-radius: 12px;
+      border-radius: var(--radius-sm);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -321,7 +321,7 @@
       background: color-mix(in srgb, var(--color-card-link) 7%, transparent);
       border: 1px solid color-mix(in srgb, var(--color-card-link) 12%, transparent);
       padding: 10px 22px;
-      border-radius: 100px;
+      border-radius: var(--radius-pill);
       transition: background 0.2s, color 0.2s;
     }
     .event-pill:hover {
@@ -387,7 +387,7 @@
     }
 
     .bar-how-img {
-      border-radius: 20px;
+      border-radius: var(--radius-lg);
       overflow: hidden;
       background: var(--warm-light);
       aspect-ratio: 4 / 5;
@@ -447,7 +447,7 @@
     }
 
     .gallery-item {
-      border-radius: 14px;
+      border-radius: var(--radius-md);
       overflow: hidden;
       background: var(--warm-light);
       aspect-ratio: 4 / 3;
@@ -642,7 +642,7 @@
 
     .contact-card {
       background: var(--color-bg);
-      border-radius: 20px;
+      border-radius: var(--radius-lg);
       padding: clamp(28px, 4vw, 48px);
       border: 1.5px solid var(--border);
       box-shadow: var(--shadow);
@@ -684,7 +684,7 @@
       font-size: 0.92rem;
       font-weight: 400;
       padding: 13px 16px;
-      border-radius: 10px;
+      border-radius: var(--radius-xs);
       outline: none;
       transition: border-color 0.25s, box-shadow 0.25s;
       width: 100%;

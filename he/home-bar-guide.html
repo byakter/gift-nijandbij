@@ -84,19 +84,8 @@
        Variables & Reset
     ================================================================ */
       html {
-        scroll-behavior: smooth;
-        font-size: 16px;
         -webkit-text-size-adjust: 100%;
         text-size-adjust: 100%;
-      }
-
-      /* ================================================================
-       Mobile Nav Toggle + Menu
-    ================================================================ */
-      .mobile-menu .nav-link {
-        width: 100%;
-        padding: 14px 0;
-        border-bottom: 1px solid rgba(213, 205, 190, 0.35);
       }
 
       /* ================================================================
@@ -122,7 +111,6 @@
       .article-header h1 {
         font-size: clamp(2rem, 4.4vw, 3.1rem);
         font-weight: 800;
-        color: var(--color-text);
         line-height: 1.12;
         margin-bottom: 24px;
       }
@@ -135,10 +123,9 @@
         letter-spacing: 0.5px;
         text-transform: uppercase;
         line-height: 1.4;
-        color: var(--color-accent);
         background: color-mix(in srgb, var(--color-accent) 10%, transparent);
         padding: 5px 14px;
-        border-radius: 100px;
+        border-radius: var(--radius-pill);
         margin-bottom: 16px;
       }
       .article-title-main {
@@ -147,7 +134,6 @@
 
       .article-intro {
         font-size: clamp(1rem, 1.6vw, 1.12rem);
-        color: var(--color-text);
         line-height: 1.75;
       }
       .article-intro + .article-intro {
@@ -160,8 +146,6 @@
 
       .article-body h2 {
         font-size: clamp(1.5rem, 2.8vw, 2rem);
-        font-weight: 700;
-        color: var(--color-text);
         line-height: 1.2;
         margin: 56px 0 16px;
       }
@@ -176,8 +160,6 @@
 
       .article-body p,
       .article-body li {
-        font-size: 1rem;
-        color: var(--color-text);
         line-height: 1.75;
       }
       .article-body p + p {
@@ -186,7 +168,6 @@
 
       .article-body ul {
         list-style: disc;
-        padding-left: 1.4em;
         margin: 12px 0 20px;
       }
       .article-body li + li {
@@ -197,25 +178,19 @@
       }
 
       .article-tip {
-        background: var(--cream);
-        border-left: 3px solid var(--color-accent);
-        border-radius: 0 10px 10px 0;
         padding: 16px 20px;
-        margin-top: 20px;
       }
       .article-body p.article-tip {
         margin-top: 20px;
       }
       .article-tip strong {
-        color: var(--color-card-link);
         font-weight: 600;
       }
 
       .article-cta {
         margin-top: 64px;
-        background: var(--cream);
         border: 1.5px solid var(--border);
-        border-radius: 20px;
+        border-radius: var(--radius-lg);
         padding: clamp(28px, 4vw, 44px);
       }
       .article-body .article-cta h2 {
@@ -223,21 +198,6 @@
       }
       .article-cta .btn {
         margin-top: 24px;
-      }
-
-      /* ================================================================
-       Scroll Animations
-    ================================================================ */
-      .fade-up {
-        opacity: 0;
-        transform: translateY(28px);
-        transition:
-          opacity 0.7s var(--ease),
-          transform 0.7s var(--ease);
-      }
-      .fade-up.visible {
-        opacity: 1;
-        transform: none;
       }
 
       .fade-up-d1 {
@@ -264,7 +224,7 @@
       [dir='rtl'] .article-tip {
         border-left: none;
         border-right: 3px solid var(--color-accent);
-        border-radius: 10px 0 0 10px;
+        border-radius: var(--radius-xs) 0 0 var(--radius-xs);
       }
     </style>
 
