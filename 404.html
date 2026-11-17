@@ -25,71 +25,6 @@
 
   <style>
     /* ================================================================
-       Mobile Nav Toggle + Menu
-    ================================================================ */
-    .mobile-menu .nav-link {
-      width: 100%;
-      padding: 14px 0;
-      border-bottom: 1px solid rgba(213,205,190,0.35);
-    }
-
-    /* ================================================================
-       Homepage Hero
-    ================================================================ */
-    .hero-home {
-      background: var(--warm-white);
-      padding: calc(72px + 100px) 0 clamp(72px, 10vw, 120px);
-      position: relative;
-      overflow: hidden;
-      text-align: center;
-    }
-
-    .hero-home::before {
-      content: '';
-      position: absolute;
-      top: -60px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 900px;
-      height: 600px;
-      background: radial-gradient(ellipse at center, rgba(74,128,96,0.07) 0%, transparent 65%);
-      pointer-events: none;
-    }
-
-    .hero-home-inner {
-      position: relative;
-      z-index: 1;
-      max-width: 760px;
-      margin: 0 auto;
-    }
-
-    .hero-home h1 {
-      font-size: clamp(2.4rem, 5.5vw, 4.2rem);
-      font-weight: 800;
-      color: var(--color-text);
-      line-height: 1.1;
-      margin-bottom: 24px;
-    }
-
-    .hero-home-sub {
-      font-size: clamp(1rem, 1.8vw, 1.2rem);
-      color: var(--color-text);
-      line-height: 1.7;
-      margin-bottom: 48px;
-      max-width: 600px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .hero-home-ctas {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* ================================================================
        404 Page
     ================================================================ */
     body {
@@ -171,28 +106,6 @@
       transition: text-decoration-color 0.2s;
     }
     .nf-home a:hover { text-decoration-color: currentColor; }
-
-    /* ================================================================
-       Scroll Animations
-    ================================================================ */
-    .fade-up {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
-    }
-    .fade-up.visible { opacity: 1; transform: none; }
-
-    .fade-up-d1 { transition-delay: 0.1s; }
-    .fade-up-d2 { transition-delay: 0.2s; }
-    .fade-up-d3 { transition-delay: 0.3s; }
-
-    /* ================================================================
-       Responsive
-    ================================================================ */
-    @media (max-width: 640px) {
-      .hero-home-ctas { flex-direction: column; align-items: center; }
-      .hero-home-ctas .btn { width: 100%; justify-content: center; max-width: 320px; }
-    }
   </style>
 
   <!-- Meta Pixel Code -->
