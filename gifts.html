@@ -579,7 +579,6 @@
     }
 
     .form-success {
-      display: none;
       text-align: center;
       padding: 32px 20px;
       background: color-mix(in srgb, var(--color-card-link) 6%, transparent);
@@ -1251,46 +1250,48 @@
           </div>
 
           <div class="contact-card fade-up fade-up-d1">
-            <form id="lead-form" class="contact-form" action="https://formspree.io/f/mjgzkkpy" method="POST">
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="f-name">Full Name <span aria-hidden="true">*</span></label>
-                  <input type="text" id="f-name" name="name" placeholder="Jane Smith" required autocomplete="name">
+            <div id="lead-form-wrap">
+              <form id="lead-form" class="contact-form" action="https://formspree.io/f/mjgzkkpy" method="POST">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="f-name">Full Name <span aria-hidden="true">*</span></label>
+                    <input type="text" id="f-name" name="name" placeholder="Jane Smith" required autocomplete="name">
+                  </div>
+                  <div class="form-group">
+                    <label for="f-company">Company <span aria-hidden="true">*</span></label>
+                    <input type="text" id="f-company" name="company" placeholder="Company name" required autocomplete="organization">
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="f-phone">Phone <span aria-hidden="true">*</span></label>
+                    <input type="tel" id="f-phone" name="phone" placeholder="050-1112233" required autocomplete="tel">
+                  </div>
+                  <div class="form-group">
+                    <label for="f-email">Work Email <span aria-hidden="true">*</span></label>
+                    <input type="email" id="f-email" name="email" placeholder="jane@acme.com" required autocomplete="email">
+                  </div>
                 </div>
                 <div class="form-group">
-                  <label for="f-company">Company <span aria-hidden="true">*</span></label>
-                  <input type="text" id="f-company" name="company" placeholder="Company name" required autocomplete="organization">
+                  <label for="f-qty">Estimated Quantity <span aria-hidden="true">*</span></label>
+                  <select id="f-qty" name="quantity" required>
+                    <option value="" disabled selected>Select quantity…</option>
+                    <option value="50">50 units (Starter)</option>
+                    <option value="100">100 units (Growth)</option>
+                    <option value="200">200 units (Premium)</option>
+                    <option value="unsure">Not sure yet</option>
+                  </select>
                 </div>
-              </div>
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="f-phone">Phone <span aria-hidden="true">*</span></label>
-                  <input type="tel" id="f-phone" name="phone" placeholder="050-1112233" required autocomplete="tel">
-                </div>
-                <div class="form-group">
-                  <label for="f-email">Work Email <span aria-hidden="true">*</span></label>
-                  <input type="email" id="f-email" name="email" placeholder="jane@acme.com" required autocomplete="email">
-                </div>
-              </div>
-              <div class="form-group">
-                <label for="f-qty">Estimated Quantity <span aria-hidden="true">*</span></label>
-                <select id="f-qty" name="quantity" required>
-                  <option value="" disabled selected>Select quantity…</option>
-                  <option value="50">50 units (Starter)</option>
-                  <option value="100">100 units (Growth)</option>
-                  <option value="200">200 units (Premium)</option>
-                  <option value="unsure">Not sure yet</option>
-                </select>
-              </div>
 
-              <div class="form-success" id="form-success" role="alert" aria-live="polite">
-                <h3>You're all set! 🍹</h3>
-                <p>We've received your details and will be in touch within 24 hours.</p>
-              </div>
+                <p class="form-error-msg" id="lead-error" role="alert">Something went wrong. Please try again, or reach us on WhatsApp.</p>
+                <button type="submit" class="btn btn-primary btn-full btn-lg">Let's Talk</button>
+              </form>
+            </div>
 
-              <p class="form-error-msg" id="lead-error" role="alert">Something went wrong. Please try again, or reach us on WhatsApp.</p>
-              <button type="submit" class="btn btn-primary btn-full btn-lg">Let's Talk</button>
-            </form>
+            <div class="form-success" id="form-success" style="display: none" role="status" aria-live="polite">
+              <h3>You're all set! 🍹</h3>
+              <p>We've received your details and will be in touch within 24 hours.</p>
+            </div>
           </div>
 
         </div>
@@ -1370,8 +1371,8 @@
           ok = res.ok;
         } catch (_) {}
         if (ok) {
-          form.querySelectorAll('input, select, button').forEach(el => el.style.display = 'none');
-          success.style.display = 'block';
+          document.getElementById('lead-form-wrap').style.display = 'none';
+          success.style.display = '';
           if (typeof gtag === 'function') {
             gtag('event', 'conversion', {'send_to': 'AW-10822846375/qW9fCO79pL8cEKeP3qgo'});
             gtag('event', 'gift_quote_request', {'event_category': 'lead'});
