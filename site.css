@@ -928,7 +928,6 @@ body :is(.section-label, .article-kicker) { color: var(--color-card-link); }
 .fade-up-d1 { transition-delay: 0.1s; }
 .fade-up-d2 { transition-delay: 0.2s; }
 .fade-up-d3 { transition-delay: 0.3s; }
-.fade-up-d4 { transition-delay: 0.4s; }
 
 /* Centered hero: h1, subtitle, row of buttons */
 .hero-home {
@@ -1145,11 +1144,6 @@ body :is(.surface-margarita, .surface-mojito, .surface-bloody-mary, .surface-ape
   box-shadow: var(--shadow-lg);
 }
 
-.service-card-disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
 .service-card-img {
   height: 200px;
   background: transparent;
@@ -1164,23 +1158,6 @@ body :is(.surface-margarita, .surface-mojito, .surface-bloody-mary, .surface-ape
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.service-card-icon {
-  width: 64px;
-  height: 64px;
-  background: color-mix(in srgb, var(--color-card-link) 10%, transparent);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.service-card-icon svg {
-  width: 30px;
-  height: 30px;
-  stroke: var(--color-card-link);
-  fill: none;
 }
 
 .service-card-body {
@@ -1236,23 +1213,6 @@ body :is(.surface-margarita, .surface-mojito, .surface-bloody-mary, .surface-ape
   height: 14px;
   stroke: currentColor;
   fill: none;
-}
-
-.service-card-disabled .service-card-link {
-  color: var(--color-card-text);
-}
-
-.coming-soon-badge {
-  display: inline-block;
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  background: color-mix(in srgb, var(--color-card-text) 12%, transparent);
-  color: var(--color-card-text);
-  padding: 4px 10px;
-  border-radius: var(--radius-pill);
-  margin-top: 4px;
 }
 
 @media (max-width: 860px) {
