@@ -42,81 +42,17 @@
   <link rel="stylesheet" href="../site.css?v=4">
 
   <style>
-    /* ================================================================
-       Utilities
-    ================================================================ */
-    .section-label {
-      display: inline-block;
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      color: var(--color-accent);
-      background: color-mix(in srgb, var(--color-accent) 10%, transparent);
-      padding: 5px 14px;
-      border-radius: var(--radius-pill);
-      margin-bottom: 16px;
-    }
 
-    .section-title {
-      font-size: clamp(1.75rem, 3.2vw, 2.6rem);
-      font-weight: 700;
-      color: var(--color-text);
-      line-height: 1.18;
-    }
 
-    .section-sub {
-      font-size: clamp(0.92rem, 1.4vw, 1.05rem);
-      color: var(--color-text);
-      line-height: 1.72;
-      max-width: 520px;
-      font-weight: 400;
-    }
-
-    /* ================================================================
-       Buttons
-    ================================================================ */
-    .btn-full { width: 100%; justify-content: center; }
-
-    /* ================================================================
-       Mobile Nav Toggle + Menu
-    ================================================================ */
-    .mobile-menu .nav-link {
-      width: 100%;
-      padding: 14px 0;
-      border-bottom: 1px solid rgba(213,205,190,0.35);
-    }
 
     /* ================================================================
        Hero
     ================================================================ */
     .hero {
-      background: var(--warm-white);
       padding: 0;
       position: relative;
       overflow: hidden;
       min-height: 600px;
-    }
-
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: -80px;
-      right: -120px;
-      width: 700px;
-      height: 700px;
-      background: radial-gradient(circle, rgba(74,128,96,0.08) 0%, transparent 65%);
-      pointer-events: none;
-    }
-    .hero::after {
-      content: '';
-      position: absolute;
-      bottom: -60px;
-      left: -80px;
-      width: 500px;
-      height: 500px;
-      background: radial-gradient(circle, rgba(74,128,96,0.05) 0%, transparent 65%);
-      pointer-events: none;
     }
 
     .hero-inner {
@@ -168,11 +104,6 @@
       animation: pulse 2s ease-in-out infinite;
     }
 
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50%       { opacity: 0.5; transform: scale(0.8); }
-    }
-
     .hero h1 {
       font-size: clamp(2.4rem, 5vw, 4rem);
       font-weight: 800;
@@ -181,8 +112,6 @@
       margin-bottom: 24px;
       max-width: 580px;
     }
-
-    .hero h1 .accent { color: var(--color-card-link); }
 
     .hero-sub {
       font-size: clamp(1rem, 1.7vw, 1.18rem);
@@ -204,7 +133,6 @@
        What's Included
     ================================================================ */
     .included {
-      background: var(--cream);
       padding: clamp(72px, 10vw, 120px) 0;
     }
 
@@ -224,7 +152,6 @@
     }
 
     .included-card {
-      background: var(--color-bg);
       border-radius: var(--radius-md);
       padding: 28px 24px;
       border: 1px solid rgba(213,205,190,0.7);
@@ -290,7 +217,6 @@
        Event Types
     ================================================================ */
     .event-types {
-      background: var(--warm-white);
       padding: clamp(72px, 10vw, 120px) 0;
     }
 
@@ -318,118 +244,17 @@
       font-size: 0.9rem;
       font-weight: 500;
       color: var(--color-card-link);
-      background: color-mix(in srgb, var(--color-card-link) 7%, transparent);
       border: 1px solid color-mix(in srgb, var(--color-card-link) 12%, transparent);
       padding: 10px 22px;
       border-radius: var(--radius-pill);
       transition: background 0.2s, color 0.2s;
     }
-    .event-pill:hover {
-      background: color-mix(in srgb, var(--color-card-link) 13%, transparent);
-    }
 
-    /* ================================================================
-       How It Works (bar — 4 numbered steps + optional image)
-    ================================================================ */
-    .bar-how {
-      background: var(--cream);
-      padding: clamp(72px, 10vw, 120px) 0;
-    }
-
-    .bar-how-inner {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 64px;
-      align-items: center;
-    }
-
-    .bar-how-header {
-      margin-bottom: 48px;
-    }
-
-    .bar-steps {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-
-    .bar-step {
-      display: flex;
-      gap: 22px;
-      align-items: flex-start;
-      padding: 24px 0;
-      border-bottom: 1px solid rgba(213,205,190,0.5);
-    }
-    .bar-step:last-child { border-bottom: none; }
-
-    .bar-step-num {
-      font-size: 2rem;
-      font-weight: 800;
-      color: color-mix(in srgb, var(--color-card-link) 15%, transparent);
-      line-height: 1;
-      flex-shrink: 0;
-      width: 48px;
-      text-align: right;
-      margin-top: 2px;
-    }
-
-    .bar-step-text h4 {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--color-text);
-      margin-bottom: 5px;
-    }
-
-    .bar-step-text p {
-      font-size: 0.88rem;
-      color: var(--color-text);
-      line-height: 1.68;
-    }
-
-    .bar-how-img {
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      background: var(--warm-light);
-      aspect-ratio: 4 / 5;
-      position: relative;
-    }
-
-    .bar-how-img img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .bar-how-img-placeholder {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      color: var(--color-text);
-    }
-
-    .bar-how-img-placeholder svg {
-      width: 48px;
-      height: 48px;
-      stroke: var(--color-accent);
-      fill: none;
-      opacity: 0.4;
-    }
-
-    .bar-how-img-placeholder p {
-      font-size: 0.82rem;
-      opacity: 0.5;
-      text-align: center;
-    }
 
     /* ================================================================
        Gallery
     ================================================================ */
     .gallery {
-      background: var(--warm-white);
       padding: clamp(72px, 10vw, 120px) 0;
     }
 
@@ -461,22 +286,6 @@
       transition: transform 0.4s var(--ease);
     }
     .gallery-item:hover img { transform: scale(1.04); }
-
-    .gallery-placeholder {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .gallery-placeholder svg {
-      width: 36px;
-      height: 36px;
-      stroke: var(--color-card-text);
-      fill: none;
-      opacity: 0.3;
-    }
 
     /* ================================================================
        Testimonials
@@ -562,7 +371,6 @@
        FAQ
     ================================================================ */
     .faq {
-      background: var(--warm-white);
       padding: clamp(72px, 10vw, 120px) 0;
     }
 
@@ -623,7 +431,6 @@
        Contact / Quote Form
     ================================================================ */
     .contact {
-      background: var(--cream);
       padding: clamp(72px, 10vw, 120px) 0;
     }
 
@@ -640,149 +447,15 @@
     .contact-left .section-title { margin-bottom: 16px; }
     .contact-left .section-sub   { margin-bottom: 36px; }
 
-    .contact-card {
-      background: var(--color-bg);
-      border-radius: var(--radius-lg);
-      padding: clamp(28px, 4vw, 48px);
-      border: 1.5px solid var(--border);
-      box-shadow: var(--shadow);
-    }
-
-    .contact-form {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
     .form-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 14px;
     }
 
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .form-group label {
-      font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--color-card-text);
-    }
-
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      background: var(--cream);
-      border: 1.5px solid var(--border);
-      color: var(--color-card-heading);
-      font-family: var(--font);
-      font-size: 0.92rem;
-      font-weight: 400;
-      padding: 13px 16px;
-      border-radius: var(--radius-xs);
-      outline: none;
-      transition: border-color 0.25s, box-shadow 0.25s;
-      width: 100%;
-      -webkit-appearance: none;
-      appearance: none;
-    }
-
-    .form-group textarea {
-      resize: vertical;
-      min-height: 100px;
-    }
-
-    .form-group input::placeholder,
-    .form-group textarea::placeholder { color: color-mix(in srgb, var(--color-card-text) 40%, transparent); }
-
-    .form-group select {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235A7A65' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 14px center;
-      background-color: var(--cream);
-      padding-right: 40px;
-    }
-
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-      border-color: var(--color-accent);
-      box-shadow: 0 0 0 3px rgba(74,128,96,0.1);
-    }
-
-    .form-group input.field-error,
-    .form-group select.field-error { border-color: var(--color-error); }
-
     .form-group input[type="tel"] { direction: ltr; text-align: right; }
 
-    .form-error-msg {
-      display: none;
-      font-size: 0.84rem;
-      color: var(--color-error);
-      background: color-mix(in srgb, var(--color-error) 6%, transparent);
-      border-radius: 8px;
-      padding: 10px 14px;
-    }
 
-    /* ================================================================
-       Success state (quote form)
-    ================================================================ */
-    .form-success {
-      text-align: center;
-      padding: 40px 24px;
-    }
-
-    .form-success-icon {
-      width: 52px;
-      height: 52px;
-      background: color-mix(in srgb, var(--color-card-link) 10%, transparent);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 20px;
-    }
-
-    .form-success-icon svg {
-      width: 26px;
-      height: 26px;
-      stroke: var(--color-card-link);
-      fill: none;
-    }
-
-    .form-success h3 {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--color-card-heading);
-      margin-bottom: 10px;
-    }
-
-    .form-success p {
-      font-size: 0.93rem;
-      color: var(--color-card-text);
-      line-height: 1.65;
-    }
-
-    /* ================================================================
-       Scroll Animations
-    ================================================================ */
-    .fade-up {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
-    }
-    .fade-up.visible { opacity: 1; transform: none; }
-
-    .fade-up-d1 { transition-delay: 0.1s; }
-    .fade-up-d2 { transition-delay: 0.2s; }
-    .fade-up-d3 { transition-delay: 0.3s; }
-    .fade-up-d4 { transition-delay: 0.4s; }
-    .fade-up-d5 { transition-delay: 0.5s; }
 
     /* ================================================================
        Responsive
@@ -791,8 +464,6 @@
       .contact-wrap { grid-template-columns: 1fr; gap: 40px; }
       .contact-left { padding-top: 0; }
       .contact-card { max-width: 640px; }
-      .bar-how-inner { grid-template-columns: 1fr; gap: 48px; }
-      .bar-how-img   { max-width: 480px; aspect-ratio: 16/9; }
     }
 
     @media (max-width: 860px) {
