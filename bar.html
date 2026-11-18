@@ -74,9 +74,6 @@
     <link rel="stylesheet" href="site.css?v=4" />
 
     <style>
-
-
-
       /* ================================================================
        Hero
     ================================================================ */
@@ -287,7 +284,6 @@
           color 0.2s;
       }
 
-
       /* ================================================================
        Gallery
     ================================================================ */
@@ -326,85 +322,7 @@
         transform: scale(1.04);
       }
 
-      /* ================================================================
-       Testimonials
-    ================================================================ */
-      .testimonials {
-        background: var(--cream);
-        padding: clamp(72px, 10vw, 120px) 0;
-      }
 
-      .testimonials-header {
-        text-align: center;
-        margin-bottom: 56px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 12px;
-      }
-
-      .testimonials-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 20px;
-      }
-
-      /* ================================================================
-         TEMPORARY — remove this rule when the 3rd testimonial is restored.
-         The "Placeholder Name" card is commented out below, leaving only
-         2 cards; this narrows the grid to 2 centered columns so it isn't
-         left unbalanced. Uncommenting that card without deleting this rule
-         will squeeze all 3 cards into 2 columns, so remove both together.
-      ================================================================ */
-      .testimonials-grid {
-        grid-template-columns: repeat(2, 1fr);
-        max-width: 700px;
-        margin: 0 auto;
-      }
-
-      .testimonial-card {
-        background: var(--color-bg);
-        border-radius: var(--radius);
-        padding: 32px 28px;
-        border: 1px solid rgba(213, 205, 190, 0.6);
-        box-shadow: var(--shadow-sm);
-        display: flex;
-        flex-direction: column;
-        gap: 20px;
-      }
-
-      .testimonial-quote {
-        font-size: 1.5rem;
-        color: var(--color-accent);
-        line-height: 1;
-        font-family: Georgia, serif;
-        opacity: 0.5;
-      }
-
-      .testimonial-text {
-        font-size: 0.97rem;
-        color: var(--color-card-heading);
-        line-height: 1.7;
-        font-style: italic;
-        flex: 1;
-      }
-
-      .testimonial-author {
-        border-top: 1px solid var(--border);
-        padding-top: 16px;
-      }
-
-      .testimonial-name {
-        font-size: 0.88rem;
-        font-weight: 700;
-        color: var(--color-card-heading);
-      }
-
-      .testimonial-event-type {
-        font-size: 0.78rem;
-        color: var(--color-card-text);
-        margin-top: 2px;
-      }
 
       /* ================================================================
        FAQ
@@ -501,8 +419,6 @@
         align-items: end;
       }
 
-
-
       /* ================================================================
        Responsive
     ================================================================ */
@@ -533,11 +449,6 @@
         }
         .gallery-grid {
           grid-template-columns: repeat(2, 1fr);
-        }
-        .testimonials-grid {
-          grid-template-columns: 1fr;
-          max-width: 520px;
-          margin: 0 auto;
         }
       }
 
@@ -950,11 +861,6 @@
       </section>
 
       <!-- ── Testimonials ─────────────────────────────────────────────── -->
-      <!--
-      IMPORTANT FOR OWNER: Replace the placeholder testimonials below with real client quotes
-      before publishing this page. If you don't have real testimonials yet, remove this entire
-      <section> block rather than publishing placeholder content.
-    -->
       <section
         class="testimonials surface-bloody-mary"
         id="testimonials"
@@ -968,7 +874,7 @@
             </h2>
           </div>
 
-          <div class="testimonials-grid">
+          <div class="testimonials-grid testimonials-grid--2">
             <div class="testimonial-card surface-aperol fade-up">
               <div class="testimonial-quote" aria-hidden="true">"</div>
               <p class="testimonial-text">
@@ -981,20 +887,6 @@
                 <p class="testimonial-event-type">Wedding</p>
               </div>
             </div>
-
-            <!-- Hidden until a real testimonial replaces this placeholder. Uncomment to restore.
-            <div class="testimonial-card surface-margarita fade-up fade-up-d1">
-              <div class="testimonial-quote" aria-hidden="true">"</div>
-              <p class="testimonial-text">
-                Incredibly professional from start to finish. The setup was
-                stunning and the team was fantastic.
-              </p>
-              <div class="testimonial-author">
-                <p class="testimonial-name">Placeholder Name</p>
-                <p class="testimonial-event-type">Corporate Event</p>
-              </div>
-            </div>
-            -->
 
             <div class="testimonial-card surface-mojito fade-up fade-up-d2">
               <div class="testimonial-quote" aria-hidden="true">"</div>
