@@ -1471,25 +1471,17 @@ body .form-group .field-error:focus { border-color: var(--color-error); }
   box-shadow: var(--shadow-lg);
 }
 
-/* The site's own font (Roboto / Heebo) for the quote mark; the text stays upright because
-   the site ships no italic fonts (a faked slant reads badly, especially in Hebrew). */
-.testimonial-quote {
-  font-size: 2rem;
-  font-weight: 800;
-  color: var(--color-accent);
-  line-height: 1;
-  font-family: var(--font);
-  opacity: 0.5;
-}
-
+/* The quote marks are part of the text in the HTML (EN “…”, HE ”…”). The text stays upright
+   because the site ships no italic fonts (a faked slant reads badly, especially in Hebrew). */
 .testimonial-text {
   font-size: 0.97rem;
   color: var(--color-card-heading);
   line-height: 1.7;
-  flex: 1;
 }
 
+/* The card is a vertical flex column; the author line sits at the bottom of every card */
 .testimonial-author {
+  margin-top: auto;
   border-top: 1px solid var(--border);
   padding-top: 16px;
 }
