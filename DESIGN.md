@@ -39,6 +39,7 @@ Color rules:
 - One cocktail color per section or card. Do not mix two cocktail colors in the same element.
 - Text inside cards never uses black; it uses the card text greens above.
 - On any cocktail-color background (`--color-margarita`, `--color-mojito`, `--color-bloody-mary`, `--color-aperol`), whether a hero, a section or a card, all text uses `--color-card-heading` for contrast: headings, small tags (such as "Set No."), labels, descriptions, pills and links. `--color-card-text` is used only on cream backgrounds.
+- Icons that sit with text (such as FAQ chevrons and contact icons) draw in the text color (`currentColor`), so on a cocktail-color background they use `--color-card-heading`. On cream they may use `--color-accent` as a small highlight.
 - Form cards and order summaries are always cream, even inside colored sections.
 - In code, give the element one class: `surface-margarita`, `surface-mojito`, `surface-bloody-mary` or `surface-aperol` (site.css, "Cocktail surfaces"). It sets the background and applies this text rule to everything inside; buttons keep their own colors.
 

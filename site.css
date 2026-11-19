@@ -1042,6 +1042,12 @@ body :is(.surface-margarita, .surface-mojito, .surface-bloody-mary, .surface-ape
   background: color-mix(in srgb, var(--color-bg) 35%, transparent);
 }
 
+/* Icons that sit with text on a cocktail surface draw in the text colour (--color-card-heading),
+   like .service-card-link svg; on cream they keep their accent stroke */
+body :is(.surface-margarita, .surface-mojito, .surface-bloody-mary, .surface-aperol) :is(.faq-chevron, .contact-item svg):not(.contact-card *) {
+  stroke: currentColor;
+}
+
 /* ================================================================
    Homepage (index, EN + HE): dark hero, service cards and the base
    styles of the Kits band below. Rules that change the shared hero and
