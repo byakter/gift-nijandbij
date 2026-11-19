@@ -1043,8 +1043,8 @@ body :is(.surface-margarita, .surface-mojito, .surface-bloody-mary, .surface-ape
 }
 
 /* Icons that sit with text on a cocktail surface draw in the text colour (--color-card-heading),
-   like .service-card-link svg; on cream they keep their accent stroke */
-body :is(.surface-margarita, .surface-mojito, .surface-bloody-mary, .surface-aperol) :is(.faq-chevron, .contact-item svg):not(.contact-card *) {
+   like .service-card-link svg; on cream they keep their own stroke (accent or --color-card-link) */
+body :is(.surface-margarita, .surface-mojito, .surface-bloody-mary, .surface-aperol) :is(.faq-chevron, .contact-item svg, .why-icon-wrap svg, .included-icon svg, .feature-list-icon svg):not(.contact-card *) {
   stroke: currentColor;
 }
 
