@@ -1277,8 +1277,10 @@ body :is(.surface-margarita, .surface-mojito, .surface-bloody-mary, .surface-ape
 
 /* ================================================================
    Forms: card, rows of fields, labels, inputs, error and success states.
-   Same values as the inline copies on bar and workshops (EN + HE); bar.html (EN) also
-   sets .form-row { align-items: end }, which the other copies don't, so it stays out of here.
+   Same values as the inline copies on bar and workshops (EN + HE). Fields that share a row
+   line up at the bottom (.form-row align-items: end), so a label that wraps to two lines
+   doesn't push its field below its neighbour. This also covers he/bar.html, whose copy leaves
+   it out, and gifts (EN + HE), which have no copy.
 ================================================================ */
 .contact-card {
   background: var(--color-bg);
@@ -1298,6 +1300,7 @@ body :is(.surface-margarita, .surface-mojito, .surface-bloody-mary, .surface-ape
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 14px;
+  align-items: end;
 }
 
 .form-group {
