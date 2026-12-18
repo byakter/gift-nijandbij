@@ -1045,6 +1045,18 @@
                       />
                     </div>
                     <div class="form-group">
+                      <label for="bq-email"
+                        >Email <span aria-hidden="true">*</span></label
+                      >
+                      <input
+                        type="email"
+                        id="bq-email"
+                        name="email"
+                        autocomplete="email"
+                        required
+                      />
+                    </div>
+                    <div class="form-group">
                       <label for="bq-company"
                         >Company name (if corporate event)</label
                       >
@@ -1380,6 +1392,7 @@
         function bqVals() {
           return {
             name: document.getElementById('bq-name').value.trim(),
+            email: document.getElementById('bq-email').value.trim(),
             company: document.getElementById('bq-company').value.trim(),
             event_date: document.getElementById('bq-date').value,
             address: document.getElementById('bq-address').value.trim(),
@@ -1395,6 +1408,7 @@
         function bqValidate(v) {
           var required = [
             { id: 'bq-name', val: v.name },
+            { id: 'bq-email', val: v.email },
             { id: 'bq-date', val: v.event_date },
             { id: 'bq-address', val: v.address },
             { id: 'bq-guests', val: v.guests },
